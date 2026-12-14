@@ -120,3 +120,4 @@
   }
 
 })();
+// Firebase authentication deployment update
