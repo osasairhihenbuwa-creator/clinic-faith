@@ -4,7 +4,7 @@
 // Cloudflare Worker + Supabase
 
 document.addEventListener("DOMContentLoaded", () => { 
-
+ 
   const form = document.querySelector("#authForm");
   const status = document.querySelector("#status");
 
