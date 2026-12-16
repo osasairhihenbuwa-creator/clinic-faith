@@ -1,123 +1,74 @@
 "use strict";
 
-// FAITH CLINIC FIREBASE AUTHENTICATION
+// FAITH CLINIC MEMBERSHIP AUTHENTICATION
+// Cloudflare Worker + Supabase
 
-(async function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-  const accountInfo = document.querySelector("#accountInfo");
+  const form = document.querySelector("#authForm");
+  const status = document.querySelector("#status");
 
-  if (!accountInfo) return;
+  if (!form) return;
 
-  accountInfo.textContent = "Checking your membership...";
+  form.addEventListener("submit", async (event) => {
 
-  try {
+    event.preventDefault();
 
-    const { initializeApp } = await import(
-      "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js"
+    const button = form.querySelector(
+      'button[type="submit"]'
     );
 
-    const {
-      getAuth,
-      onAuthStateChanged,
-      signOut
-    } = await import(
-      "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js"
-    );
+    const action = form.dataset.action;
+    const data = Object.fromEntries(new FormData(form));
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBRd_Z5RJOZE9jFOXlE4OzRko1LqCqetWM",
-      authDomain: "faith-clinic-65fa3.firebaseapp.com",
-      projectId: "faith-clinic-65fa3",
-      storageBucket: "faith-clinic-65fa3.firebasestorage.app",
-      messagingSenderId: "543585468565",
-      appId: "1:543585468565:web:dc257086faec9ee5789b9c"
-    };
+    if (button) button.disabled = true;
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    const adminInfo = document.querySelector("#adminInfo");
-    const logoutButton = document.querySelector("#logout");
-
-    if (adminInfo) {
-      adminInfo.hidden = true;
+    if (status) {
+      status.textContent = "Please wait...";
     }
 
-    // VERIFY MEMBER AUTHENTICATION
+    try {
 
-    onAuthStateChanged(auth, async (user) => {
-
-      if (!user) {
-        window.location.replace("member-login.html");
-        return;
-      }
-
-      const name = user.displayName || "Member";
-      const email = user.email || "";
-
-      accountInfo.textContent =
-        "Welcome to FAITH CLINIC, " +
-        name + " (" + email + ").";
-
-      // CHECK ADMINISTRATOR ROLE
-
-      if (adminInfo) {
-        adminInfo.hidden = true;
-
-        try {
-          const token = await user.getIdTokenResult();
-
-          adminInfo.hidden = token.claims.admin !== true;
-
-        } catch (error) {
-          console.error("Role verification failed:", error);
-        }
-      }
-
-    }, (error) => {
-
-      accountInfo.textContent =
-        "Unable to verify your membership. Please refresh.";
-
-      console.error(error);
-
-    });
-
-    // MEMBER LOGOUT
-
-    if (logoutButton) {
-
-      logoutButton.addEventListener("click", async (event) => {
-
-        event.preventDefault();
-
-        try {
-
-          await signOut(auth);
-
-          window.location.replace("index.html");
-
-        } catch (error) {
-
-          accountInfo.textContent =
-            "Logout failed. Please try again.";
-
-          console.error(error);
-
-        }
-
+      const response = await fetch("/api/" + action, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify(data)
       });
 
+      const result = await response.json();
+
+      if (!response.ok || result.success === false) {
+        throw new Error(
+          result.error ||
+          result.message ||
+          "Authentication failed."
+        );
+      }
+
+      if (status) {
+        status.textContent =
+          "Authentication successful.";
+      }
+
+      window.location.replace("account.html");
+
+    } catch (error) {
+
+      if (status) {
+        status.textContent = error.message;
+      }
+
+      console.error("Authentication error:", error);
+
+    } finally {
+
+      if (button) button.disabled = false;
+
     }
 
-  } catch (error) {
+  });
 
-    accountInfo.textContent =
-      "Unable to connect to Firebase Authentication.";
-
-    console.error(error);
-
-  }
-
-})();
-// Firebase authentication deployment update
+});
