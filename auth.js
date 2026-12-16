@@ -3,7 +3,7 @@
 // FAITH CLINIC MEMBERSHIP AUTHENTICATION
 // Cloudflare Worker + Supabase
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => { 
 
   const form = document.querySelector("#authForm");
   const status = document.querySelector("#status");
