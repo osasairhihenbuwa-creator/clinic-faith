@@ -1,14 +1,40 @@
 "use strict";
 
 // FAITH CLINIC MEMBERSHIP AUTHENTICATION
-// Cloudflare Worker + Supabase
+// Supabase Authentication System
 
-document.addEventListener("DOMContentLoaded", () => { 
- 
+const SUPABASE_URL =
+  "https://tespnsktrxjfyteqhios.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+
+document.addEventListener("DOMContentLoaded", () => {
+
   const form = document.querySelector("#authForm");
   const status = document.querySelector("#status");
 
   if (!form) return;
+
+  if (!window.supabase) {
+    if (status) {
+      status.textContent =
+        "Authentication service could not load.";
+    }
+    return;
+  }
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
 
   form.addEventListener("submit", async (event) => {
 
@@ -21,6 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const action = form.dataset.action;
     const data = Object.fromEntries(new FormData(form));
 
+    const email = String(data.email || "").trim();
+    const password = String(data.password || "");
+
     if (button) button.disabled = true;
 
     if (status) {
@@ -29,23 +58,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
 
-      const response = await fetch("/api/" + action, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        credentials: "same-origin",
-        body: JSON.stringify(data)
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || result.success === false) {
+      if (!email || password.length < 8) {
         throw new Error(
-          result.error ||
-          result.message ||
-          "Authentication failed."
+          "Enter a valid email and at least 8 password characters."
         );
+      }
+
+      if (action === "register") {
+
+        const { data: result, error } =
+          await client.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+              data: {
+                full_name: data.full_name ||
+                  data.fullName || data.name || ""
+              },
+              emailRedirectTo:
+                window.location.origin + "/account.html"
+            }
+          });
+
+        if (error) throw error;
+
+        if (!result.session) {
+
+          if (status) {
+            status.textContent =
+              "Please check your email to confirm your registration.";
+          }
+
+          form.reset();
+          return;
+        }
+
+      } else if (action === "login") {
+
+        const { error } =
+          await client.auth.signInWithPassword({
+            email: email,
+            password: password
+          });
+
+        if (error) throw error;
+
+      } else {
+
+        throw new Error("Invalid authentication action.");
+
       }
 
       if (status) {
