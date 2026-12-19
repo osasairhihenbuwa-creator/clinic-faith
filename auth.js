@@ -93,15 +93,37 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-      } else if (action === "login") {
+     } else if (
+  action === "login" ||
+  action === "admin-login"
+) {
 
-        const { error } =
-          await client.auth.signInWithPassword({
-            email: email,
-            password: password
-          });
+  const { data: result, error } =
+    await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
-        if (error) throw error;
+  if (error) throw error;
+
+  if (action === "admin-login") {
+
+    const role = result.user?.app_metadata?.role;
+
+    if (role !== "admin") {
+
+      await client.auth.signOut();
+
+      throw new Error(
+        "Access denied. Administrator privileges required."
+      );
+
+    }
+
+    window.location.replace("account.html");
+    return;
+
+  }
 
       } else {
 
