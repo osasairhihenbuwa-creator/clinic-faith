@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.querySelector("#status");
 
   if (!form) return;
-
+ 
   if (!window.supabase) {
     if (status) {
       status.textContent =
