@@ -1,1 +1,152 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Account | FAITH CLINIC</title><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img src="assets/faith-clinic-logo.svg" alt="Faith Clinic"></a><nav><a href="library.html">Resource Library</a><a href="subscribe.html">Subscribe</a><a href="index.html">Home</a></nav></div></header><main><div class="auth-shell"><h1>My account</h1><p id="accountInfo" role="status">Checking your account…</p><p id="adminInfo" hidden>Administrator access is active. Member management requires a separately verified server-side admin interface.</p><a class="button" href="library.html">Explore resources</a> <button class="button secondary" id="logout" type="button">Log out</button></div></main><script src="auth.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Account | FAITH CLINIC</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="assets/faith-clinic-logo.svg" alt="Faith Clinic">
+    </a>
+
+    <nav>
+      <a href="library.html">Resource Library</a>
+      <a href="subscribe.html">Subscribe</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="auth-shell">
+
+    <p class="eyebrow">FAITH CLINIC</p>
+
+    <h1>My Account</h1>
+
+    <p id="accountInfo" role="status">
+      Checking your account...
+    </p>
+
+    <div id="memberContent" hidden>
+
+      <a class="button" href="library.html">
+        Explore resources
+      </a>
+
+      <button class="button secondary"
+              id="logout"
+              type="button">
+        Log out
+      </button>
+
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+const SUPABASE_URL =
+  "https://tespnsktrxjfyteqhios.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+
+async function initializeAccount() {
+
+  const accountInfo =
+    document.getElementById("accountInfo");
+
+  const memberContent =
+    document.getElementById("memberContent");
+
+  const logout =
+    document.getElementById("logout");
+
+  try {
+
+    if (!window.supabase) {
+      throw new Error(
+        "Authentication service could not load."
+      );
+    }
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
+    );
+
+    const { data, error } =
+      await client.auth.getUser();
+
+    if (error || !data.user) {
+
+      accountInfo.textContent =
+        "You are not logged in.";
+
+      window.location.replace("member-login.html");
+
+      return;
+    }
+
+    const user = data.user;
+
+    const name =
+      user.user_metadata?.full_name || user.email;
+
+    accountInfo.textContent =
+      "Welcome, " + name + "! You are logged in.";
+
+    memberContent.hidden = false;
+
+    logout.addEventListener("click", async () => {
+
+      logout.disabled = true;
+
+      const { error } =
+        await client.auth.signOut();
+
+      if (error) {
+        accountInfo.textContent = error.message;
+        logout.disabled = false;
+        return;
+      }
+
+      window.location.replace("member-login.html");
+
+    });
+
+  } catch (error) {
+
+    accountInfo.textContent = error.message;
+
+    console.error("Account error:", error);
+
+  }
+
+}
+
+initializeAccount();
+
+</script>
+
+</body>
+</html>
