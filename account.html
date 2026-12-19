@@ -34,7 +34,19 @@
     <p id="accountInfo" role="status">
       Checking your account...
     </p>
+<div id="adminContent" hidden>
 
+  <h2>Administrator Dashboard</h2>
+
+  <p>Administrator access is active.</p>
+
+  <a class="button" href="community-admin.html">
+    Manage Community Discussions
+  </a>
+
+  <br><br>
+
+</div>
     <div id="memberContent" hidden>
 
       <a class="button" href="library.html">
@@ -116,7 +128,19 @@ async function initializeAccount() {
       "Welcome, " + name + "! You are logged in.";
 
     memberContent.hidden = false;
+const adminContent =
+  document.getElementById("adminContent");
 
+const isAdmin =
+  user.app_metadata?.role === "admin";
+
+adminContent.hidden = !isAdmin;
+
+if (isAdmin) {
+  accountInfo.textContent =
+    "Welcome, Administrator " + name +
+    "! You are logged in.";
+}
     logout.addEventListener("click", async () => {
 
       logout.disabled = true;
