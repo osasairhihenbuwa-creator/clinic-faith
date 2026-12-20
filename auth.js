@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    window.location.replace("account.html");
+   window.location.replace("community-admin.html");
     return;
 
   }
