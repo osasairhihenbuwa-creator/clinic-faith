@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("status");
 
   if (!form) return;
-
+ 
   form.addEventListener("submit", async (event) => {
 
     event.preventDefault();
