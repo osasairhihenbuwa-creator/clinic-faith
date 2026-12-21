@@ -7,7 +7,7 @@ const SUPABASE_URL =
   "https://tespnsktrxjfyteqhios.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz"; 
 
 document.addEventListener("DOMContentLoaded", () => {
 
