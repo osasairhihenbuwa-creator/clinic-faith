@@ -7,7 +7,7 @@ const labels = {
   testimony: 'Testimony',
   bible: 'Bible Study',
   fellowship: 'Fellowship'
-};
+}; 
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
