@@ -11,7 +11,7 @@ const SUPABASE_KEY =
 
 const $ = id => document.getElementById(id);
 
-let client;
+let client; 
 let filter = "";
 
 const labels = {
