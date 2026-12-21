@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#authForm");
   const status = document.querySelector("#status");
 
-  if (!form) return;
+  if (!form) return; 
  
   if (!window.supabase) {
     if (status) {
