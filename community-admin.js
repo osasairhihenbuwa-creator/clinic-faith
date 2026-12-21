@@ -1,17 +1,10 @@
 "use strict";
 
 // FAITH CLINIC COMMUNITY MODERATION
-
-const SUPABASE_URL =
-  "https://tespnsktrxjfyteqhios.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+// Cloudflare Worker and D1 Authentication
 
 const status = document.getElementById("status");
 const root = document.getElementById("content");
-
-let client;
 
 function say(message) {
   status.textContent = message;
@@ -23,55 +16,27 @@ function el(tag, text = "") {
   return element;
 }
 
-// ADMINISTRATOR AUTHENTICATION
-
-async function getAdminSession() {
-
-  const { data, error } =
-    await client.auth.getSession();
-
-  if (error) throw error;
-
-  const session = data.session;
-
-  if (!session) {
-    throw new Error(
-      "Please sign in as an administrator."
-    );
-  }
-
-  const { data: userData, error: userError } =
-    await client.auth.getUser();
-
-  if (userError) throw userError;
-
-  if (userData.user?.app_metadata?.role !== "admin") {
-    throw new Error(
-      "Access denied. Administrator privileges required."
-    );
-  }
-
-  return session;
-}
-
-// CLOUDFLARE API CONNECTION
-
 async function api(path, options = {}) {
 
-  const session = await getAdminSession();
+  const token = sessionStorage.getItem("fc_admin_token");
+
+  if (!token) {
+    throw new Error("Please sign in as an administrator.");
+  }
 
   const headers = new Headers(options.headers || {});
 
-  headers.set(
-    "Authorization",
-    "Bearer " + session.access_token
-  );
+  headers.set("Authorization", "Bearer " + token);
 
   const response = await fetch(path, {
     ...options,
-    credentials: "same-origin",
     headers
   });
+
+  if (response.status === 401) {
+    sessionStorage.removeItem("fc_admin_token");
+    throw new Error("Session expired. Please log in again.");
+  }
 
   let data;
 
@@ -92,8 +57,6 @@ async function api(path, options = {}) {
   return data;
 }
 
-// MODERATION ACTIONS
-
 async function moderate(type, id, action) {
 
   await api("/api/community/moderate", {
@@ -107,6 +70,7 @@ async function moderate(type, id, action) {
       action
     })
   });
+
 }
 
 function createButton(label, type, id, action) {
@@ -138,12 +102,11 @@ function createButton(label, type, id, action) {
       button.disabled = false;
 
     }
+
   };
 
   return button;
 }
-
-// DISPLAY POSTS AND COMMENTS
 
 function renderItem(type, item) {
 
@@ -165,7 +128,7 @@ function renderItem(type, item) {
   if (item.status === "pending") {
 
     article.append(
-      createButton("Approve", type, item.id, "restore"),
+      createButton("Approve", type, item.id, "approve"),
       createButton("Reject", type, item.id, "hide")
     );
 
@@ -175,7 +138,7 @@ function renderItem(type, item) {
       createButton("Hide", type, item.id, "hide")
     );
 
-  } else {
+  } else if (item.status === "hidden") {
 
     article.append(
       createButton("Restore", type, item.id, "restore")
@@ -185,8 +148,6 @@ function renderItem(type, item) {
 
   return article;
 }
-
-// LOAD MODERATION DASHBOARD
 
 async function load() {
 
@@ -205,22 +166,34 @@ async function load() {
 
     root.replaceChildren();
 
-    const pendingPosts = data.posts.filter(
-      item => item.status === "pending"
-    );
+    const logout = el("button", "Administrator Logout");
 
-    const pendingComments = data.comments.filter(
-      item => item.status === "pending"
-    );
+    logout.className = "button";
+
+    logout.onclick = () => {
+
+      sessionStorage.removeItem("fc_admin_token");
+
+      window.location.replace("admin.html");
+
+    };
+
+    root.append(logout);
 
     root.append(
       el(
         "p",
-        "Pending discussions: " + pendingPosts.length
+        "Pending discussions: " +
+        data.posts.filter(
+          item => item.status === "pending"
+        ).length
       ),
       el(
         "p",
-        "Pending replies: " + pendingComments.length
+        "Pending replies: " +
+        data.comments.filter(
+          item => item.status === "pending"
+        ).length
       )
     );
 
@@ -251,6 +224,7 @@ async function load() {
         root.append(renderItem(type, item));
 
       }
+
     }
 
     say("Administrator moderation tools ready.");
@@ -264,35 +238,24 @@ async function load() {
     console.error("Moderation error:", error);
 
   }
-}
 
-// INITIALISE ADMINISTRATOR DASHBOARD
+}
 
 async function initialise() {
 
   try {
 
-    if (!window.supabase) {
+    const data = await api("/api/me");
+
+    if (data.member?.role !== "admin") {
+
+      sessionStorage.removeItem("fc_admin_token");
 
       throw new Error(
-        "Supabase authentication service could not load."
+        "Access denied. Administrator privileges required."
       );
 
     }
-
-    client = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY,
-      {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true
-        }
-      }
-    );
-
-    await getAdminSession();
 
     await load();
 
@@ -302,9 +265,8 @@ async function initialise() {
 
     say(error.message);
 
-    console.error("Administrator access error:", error);
-
   }
+
 }
 
 initialise();
