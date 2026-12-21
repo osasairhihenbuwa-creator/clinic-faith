@@ -1,13 +1,21 @@
 "use strict";
 
 // FAITH CLINIC COMMUNITY MODERATION
-// Cloudflare Worker and D1 Authentication
+// Supabase Authentication and Cloudflare D1
 
-const status = document.getElementById("status");
+const SUPABASE_URL =
+  "https://tespnsktrxjfyteqhios.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+
+const statusElement = document.getElementById("status");
 const root = document.getElementById("content");
 
+let client;
+
 function say(message) {
-  status.textContent = message;
+  statusElement.textContent = message;
 }
 
 function el(tag, text = "") {
@@ -16,27 +24,44 @@ function el(tag, text = "") {
   return element;
 }
 
-async function api(path, options = {}) {
+// SUPABASE SESSION AUTHENTICATION
 
-  const token = sessionStorage.getItem("fc_admin_token");
+async function getSession() {
 
-  if (!token) {
-    throw new Error("Please sign in as an administrator.");
+  const { data, error } =
+    await client.auth.getSession();
+
+  if (error) throw error;
+
+  if (!data.session) {
+    throw new Error(
+      "Please sign in as an administrator."
+    );
   }
 
-  const headers = new Headers(options.headers || {});
+  return data.session;
+}
 
-  headers.set("Authorization", "Bearer " + token);
+// SECURE API REQUESTS
+
+async function api(path, options = {}) {
+
+  const session = await getSession();
+
+  const headers = new Headers(
+    options.headers || {}
+  );
+
+  headers.set(
+    "Authorization",
+    "Bearer " + session.access_token
+  );
 
   const response = await fetch(path, {
     ...options,
-    headers
+    headers,
+    cache: "no-store"
   });
-
-  if (response.status === 401) {
-    sessionStorage.removeItem("fc_admin_token");
-    throw new Error("Session expired. Please log in again.");
-  }
 
   let data;
 
@@ -44,18 +69,34 @@ async function api(path, options = {}) {
     data = await response.json();
   } catch {
     throw new Error(
-      "Invalid server response. HTTP " + response.status
+      "Invalid server response. HTTP " +
+      response.status
+    );
+  }
+
+  if (response.status === 401) {
+    throw new Error(
+      "Authentication rejected. Please sign in again."
+    );
+  }
+
+  if (response.status === 403) {
+    throw new Error(
+      "Access denied. Administrator privileges required."
     );
   }
 
   if (!response.ok) {
     throw new Error(
-      data.error || "Request failed. HTTP " + response.status
+      data.error ||
+      "Request failed. HTTP " + response.status
     );
   }
 
   return data;
 }
+
+// MODERATION ACTIONS
 
 async function moderate(type, id, action) {
 
@@ -108,6 +149,8 @@ function createButton(label, type, id, action) {
   return button;
 }
 
+// DISPLAY DISCUSSIONS AND REPLIES
+
 function renderItem(type, item) {
 
   const article = el("article");
@@ -128,20 +171,28 @@ function renderItem(type, item) {
   if (item.status === "pending") {
 
     article.append(
-      createButton("Approve", type, item.id, "approve"),
-      createButton("Reject", type, item.id, "hide")
+      createButton(
+        "Approve", type, item.id, "approve"
+      ),
+      createButton(
+        "Reject", type, item.id, "hide"
+      )
     );
 
   } else if (item.status === "visible") {
 
     article.append(
-      createButton("Hide", type, item.id, "hide")
+      createButton(
+        "Hide", type, item.id, "hide"
+      )
     );
 
   } else if (item.status === "hidden") {
 
     article.append(
-      createButton("Restore", type, item.id, "restore")
+      createButton(
+        "Restore", type, item.id, "restore"
+      )
     );
 
   }
@@ -149,36 +200,61 @@ function renderItem(type, item) {
   return article;
 }
 
+// ADMINISTRATOR LOGOUT
+
+async function logout() {
+
+  try {
+
+    const { error } =
+      await client.auth.signOut({
+        scope: "local"
+      });
+
+    if (error) throw error;
+
+    sessionStorage.removeItem("fc_admin_token");
+
+    window.location.replace("admin.html");
+
+  } catch (error) {
+
+    say(error.message);
+
+  }
+
+}
+
+// LOAD MODERATION DASHBOARD
+
 async function load() {
 
   try {
 
     say("Loading community moderation records...");
 
-    const data = await api("/api/community/moderate");
+    const data =
+      await api("/api/community/moderate");
 
     if (
       !Array.isArray(data.posts) ||
       !Array.isArray(data.comments)
     ) {
-      throw new Error("Invalid moderation response.");
+      throw new Error(
+        "Invalid moderation response."
+      );
     }
 
     root.replaceChildren();
 
-    const logout = el("button", "Administrator Logout");
+    const logoutButton =
+      el("button", "Administrator Logout");
 
-    logout.className = "button";
+    logoutButton.type = "button";
+    logoutButton.className = "button";
+    logoutButton.onclick = logout;
 
-    logout.onclick = () => {
-
-      sessionStorage.removeItem("fc_admin_token");
-
-      window.location.replace("admin.html");
-
-    };
-
-    root.append(logout);
+    root.append(logoutButton);
 
     root.append(
       el(
@@ -203,14 +279,22 @@ async function load() {
     ]) {
 
       root.append(
-        el("h2", type === "post" ? "Discussions" : "Replies")
+        el(
+          "h2",
+          type === "post"
+            ? "Discussions"
+            : "Replies"
+        )
       );
 
       if (!items.length) {
 
-        root.append(el("p", "No records available."));
+        root.append(
+          el("p", "No records available.")
+        );
 
         continue;
+
       }
 
       const sorted = [...items].sort(
@@ -241,18 +325,58 @@ async function load() {
 
 }
 
+// INITIALISE ADMINISTRATOR AUTHENTICATION
+
 async function initialise() {
 
   try {
 
-    const data = await api("/api/me");
+    if (!window.supabase) {
+      throw new Error(
+        "Supabase authentication service could not load."
+      );
+    }
 
-    if (data.member?.role !== "admin") {
+    client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
+    );
 
-      sessionStorage.removeItem("fc_admin_token");
+    say("Verifying administrator access...");
+
+    const session = await getSession();
+
+    const { data, error } =
+      await client.auth.getUser(
+        session.access_token
+      );
+
+    if (error) throw error;
+
+    if (
+      !data.user ||
+      data.user.app_metadata?.role !== "admin"
+    ) {
 
       throw new Error(
         "Access denied. Administrator privileges required."
+      );
+
+    }
+
+    const result = await api("/api/me");
+
+    if (result.member?.role !== "admin") {
+
+      throw new Error(
+        "Server administrator verification failed."
       );
 
     }
@@ -264,6 +388,11 @@ async function initialise() {
     root.replaceChildren();
 
     say(error.message);
+
+    console.error(
+      "Administrator authentication error:",
+      error
+    );
 
   }
 
