@@ -9,7 +9,7 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz"; 
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => { 
 
   const form = document.querySelector("#authForm");
   const status = document.querySelector("#status");
