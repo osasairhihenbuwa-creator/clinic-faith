@@ -11,7 +11,7 @@ const labels = {
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
-    credentials: 'same-origin',
+    credentials: 'same-origin', 
     ...options
   });
 
