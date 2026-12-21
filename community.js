@@ -10,7 +10,7 @@ const SUPABASE_KEY =
   "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
 
 const $ = id => document.getElementById(id);
-
+ 
 let client; 
 let filter = "";
 
