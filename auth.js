@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!form) return; 
  
   if (!window.supabase) {
-    if (status) {
+    if (status) { 
       status.textContent =
         "Authentication service could not load.";
     }
