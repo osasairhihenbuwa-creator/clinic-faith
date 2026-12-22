@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -11,21 +12,54 @@
 
 <style>
 
-.library-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+.library-heading {
+  margin-bottom: 25px;
+}
+
+.access-group {
   margin: 30px 0;
 }
 
-.library-tab {
-  padding: 16px 10px;
-  border: 1px solid #d5b46c;
+.access-heading {
+  background: #17324d;
+  color: #fff;
+  padding: 18px 20px;
   border-radius: 8px;
+}
+
+.access-heading h2 {
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.access-heading p {
+  color: #fff;
+  margin: 0;
+  font-size: 14px;
+}
+
+.library-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+  margin: 18px 0 30px;
+}
+
+.library-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 95px;
+  padding: 15px 10px;
+  border: 1px solid #d5b46c;
+  border-radius: 9px;
   background: #fff;
   color: #17324d;
   font-size: 15px;
   font-weight: 600;
+  text-align: center;
   cursor: pointer;
   transition: background .2s, color .2s;
 }
@@ -45,8 +79,18 @@
   outline-offset: 3px;
 }
 
+.tab-icon {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.tab-access {
+  font-size: 11px;
+  font-weight: normal;
+}
+
 .library-category {
-  padding: 20px 0;
+  padding: 25px 0;
   scroll-margin-top: 100px;
 }
 
@@ -54,9 +98,14 @@
   display: none !important;
 }
 
+.library-content {
+  border-top: 2px solid #d5b46c;
+  margin-top: 35px;
+}
+
 .resource-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 20px;
   margin-top: 25px;
 }
@@ -68,12 +117,20 @@
 
 .resource-label {
   display: inline-block;
-  background: #f4ecd9;
-  color: #17324d;
   padding: 6px 12px;
   border-radius: 5px;
   font-size: 12px;
   font-weight: 600;
+}
+
+.free-label {
+  background: #e8f4e9;
+  color: #246b35;
+}
+
+.member-label {
+  background: #f4ecd9;
+  color: #17324d;
 }
 
 .library-empty {
@@ -86,16 +143,32 @@
   color: #17324d;
 }
 
+.membership-notice {
+  background: #f5f0e5;
+  border-left: 4px solid #d5b46c;
+  border-radius: 6px;
+  padding: 20px;
+  margin: 25px 0;
+}
+
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
 @media (max-width: 650px) {
 
   .library-tabs {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
   }
 
   .library-tab {
     font-size: 13px;
-    padding: 14px 8px;
+    padding: 12px 8px;
+    min-height: 90px;
   }
 
   .resource-grid {
@@ -105,11 +178,15 @@
 }
 
 </style>
+
 </head>
 
 <body>
 
+<!-- SITE HEADER -->
+
 <header class="site-header">
+
 <div class="container nav">
 
 <a class="brand" href="index.html">
@@ -123,83 +200,161 @@ alt="Faith Clinic">
 <a href="member-login.html">Member Login</a>
 <a href="community.html">Community</a>
 <a href="account.html">My Account</a>
+
 <a href="library.html" aria-current="page">
 Resource Library
 </a>
+
 <a href="index.html#leaders">For Leaders</a>
 <a href="about.html">About</a>
 <a href="index.html#contact">Contact</a>
+
 <a class="nav-button" href="subscribe.html">
 Subscribe
 </a>
 
 </nav>
+
 </div>
+
 </header>
 
 <main>
 
+<!-- LIBRARY HERO -->
+
 <section class="product-hero">
+
 <div class="container narrow">
 
-<p class="eyebrow">RESOURCE LIBRARY</p>
+<p class="eyebrow">
+FAITH CLINIC RESOURCE LIBRARY
+</p>
 
 <h1>Biblical truth for everyday life.</h1>
 
 <p class="lead">
-Explore our six resource categories, including
-free downloadable resources and exclusive
-member resources.
+Explore our twelve resource categories,
+designed to strengthen your faith,
+deepen your biblical understanding
+and equip you for Christian living
+and ministry.
 </p>
 
 <p>
-Membership gives you access to available
-member resources. Support &amp; Download
-allows you to download eligible resources
-after a separate support payment.
+Access free Christian resources or
+become a registered member to explore
+exclusive teaching and ministry materials.
+Eligible downloads may require a separate
+support payment.
 </p>
+
+<div class="library-actions">
+
+<a class="button" href="register.html">
+Become a Member
+</a>
 
 <a class="button" href="subscribe.html">
 View Subscription Plans
 </a>
 
 </div>
+
+</div>
+
 </section>
 
+<!-- RESOURCE LIBRARY NAVIGATION -->
+
 <section class="content-page">
+
 <div class="container">
+
+<div class="library-heading">
 
 <h2>Explore Our Resource Library</h2>
 
 <p>
-Select a category below to explore available
-Christian teaching and ministry resources.
+Select any category below to discover
+available Christian resources.
 </p>
 
-<!-- RESOURCE CATEGORY TABS -->
+</div>
+
+<!-- PUBLIC ACCESS GROUP -->
+
+<div class="access-group">
+
+<div class="access-heading">
+
+<h2>Public Access Resources</h2>
+
+<p>
+Explore resources available to everyone.
+Registration is not required for free resources.
+</p>
+
+</div>
 
 <div class="library-tabs"
 role="tablist"
-aria-label="Resource categories">
+aria-label="Public resource categories">
 
 <button type="button"
 class="library-tab active"
-id="tab-sermons"
+id="tab-free-resources"
 role="tab"
 aria-selected="true"
-aria-controls="sermons"
-data-category="sermons">
-Sermons
+aria-controls="free-resources"
+data-category="free-resources">
+
+<span class="tab-icon" aria-hidden="true">🎁</span>
+<span>Free Resources</span>
+<span class="tab-access">Public Access</span>
+
 </button>
 
 <button type="button"
 class="library-tab"
-id="tab-bible-studies"
+id="tab-devotionals"
 role="tab"
 aria-selected="false"
-aria-controls="bible-studies"
-data-category="bible-studies">
-Bible Studies
+aria-controls="devotionals"
+data-category="devotionals">
+
+<span class="tab-icon" aria-hidden="true">📖</span>
+<span>Devotionals</span>
+<span class="tab-access">Public Access</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-prayer-guides"
+role="tab"
+aria-selected="false"
+aria-controls="prayer-guides"
+data-category="prayer-guides">
+
+<span class="tab-icon" aria-hidden="true">🙏</span>
+<span>Prayer Guides</span>
+<span class="tab-access">Public Access</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-audio-messages"
+role="tab"
+aria-selected="false"
+aria-controls="audio-messages"
+data-category="audio-messages">
+
+<span class="tab-icon" aria-hidden="true">🎧</span>
+<span>Audio Messages</span>
+<span class="tab-access">Public Access</span>
+
 </button>
 
 <button type="button"
@@ -209,7 +364,77 @@ role="tab"
 aria-selected="false"
 aria-controls="christian-living"
 data-category="christian-living">
-Christian Living
+
+<span class="tab-icon" aria-hidden="true">✝️</span>
+<span>Christian Living</span>
+<span class="tab-access">Public Access</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-sunday-school"
+role="tab"
+aria-selected="false"
+aria-controls="sunday-school"
+data-category="sunday-school">
+
+<span class="tab-icon" aria-hidden="true">🏫</span>
+<span>Sunday School</span>
+<span class="tab-access">Public Access</span>
+
+</button>
+
+</div>
+
+</div>
+
+<!-- MEMBERS ACCESS GROUP -->
+
+<div class="access-group">
+
+<div class="access-heading">
+
+<h2>Members Resource Library</h2>
+
+<p>
+Explore teaching and ministry resources,
+including exclusive member materials
+and selected free resources.
+</p>
+
+</div>
+
+<div class="library-tabs"
+role="tablist"
+aria-label="Member resource categories">
+
+<button type="button"
+class="library-tab"
+id="tab-sermons"
+role="tab"
+aria-selected="false"
+aria-controls="sermons"
+data-category="sermons">
+
+<span class="tab-icon" aria-hidden="true">🎙️</span>
+<span>Sermons</span>
+<span class="tab-access">Member &amp; Free Resources</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-bible-studies"
+role="tab"
+aria-selected="false"
+aria-controls="bible-studies"
+data-category="bible-studies">
+
+<span class="tab-icon" aria-hidden="true">📚</span>
+<span>Bible Studies</span>
+<span class="tab-access">Member &amp; Free Resources</span>
+
 </button>
 
 <button type="button"
@@ -219,7 +444,11 @@ role="tab"
 aria-selected="false"
 aria-controls="leadership"
 data-category="leadership">
-Leadership
+
+<span class="tab-icon" aria-hidden="true">👥</span>
+<span>Leadership</span>
+<span class="tab-access">Members Access</span>
+
 </button>
 
 <button type="button"
@@ -229,7 +458,25 @@ role="tab"
 aria-selected="false"
 aria-controls="discipleship"
 data-category="discipleship">
-Discipleship
+
+<span class="tab-icon" aria-hidden="true">🌱</span>
+<span>Discipleship</span>
+<span class="tab-access">Members Access</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-ebooks"
+role="tab"
+aria-selected="false"
+aria-controls="ebooks"
+data-category="ebooks">
+
+<span class="tab-icon" aria-hidden="true">📕</span>
+<span>eBooks</span>
+<span class="tab-access">Members Access</span>
+
 </button>
 
 <button type="button"
@@ -239,116 +486,217 @@ role="tab"
 aria-selected="false"
 aria-controls="wealth-stewardship"
 data-category="wealth-stewardship">
-Wealth &amp; Stewardship
+
+<span class="tab-icon" aria-hidden="true">💼</span>
+<span>Wealth &amp; Stewardship</span>
+<span class="tab-access">Members Access</span>
+
 </button>
 
 </div>
 
-<!-- SERMONS -->
+</div>
 
-<section id="sermons"
-class="library-category"
-role="tabpanel"
-aria-labelledby="tab-sermons">
+<!-- MEMBERSHIP INFORMATION -->
 
-<h2>Sermons</h2>
+<div class="membership-notice">
+
+<h3>Become a FAITH CLINIC Member</h3>
 
 <p>
-Bible-centred messages for preaching,
-teaching and personal study.
+Register to explore exclusive biblical
+teachings, ministry resources and
+participate in our Christian community.
+</p>
+
+<div class="library-actions">
+
+<a class="button" href="register.html">
+Register
+</a>
+
+<a class="button" href="member-login.html">
+Member Login
+</a>
+
+</div>
+
+</div>
+
+<!-- RESOURCE CONTENT PANELS -->
+
+<div class="library-content" id="library-content">
+
+<!-- 1. FREE RESOURCES -->
+
+<section id="free-resources"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-free-resources">
+
+<h2>Free Resources</h2>
+
+<p>
+Complimentary Christian teaching materials
+available to everyone.
 </p>
 
 <div class="resource-grid">
 
 <article class="card">
 
-<p class="resource-label">FREE SERMON</p>
+<p class="resource-label free-label">
+FREE SERMON
+</p>
 
 <h3>The Miracle in Your Last Meal</h3>
 
 <p>
-A message of faith, obedience, divine
-provision and trusting God in difficult
-circumstances.
+A message of faith, obedience,
+divine provision and trusting God
+in difficult circumstances.
 </p>
 
 <p class="small">
-Resource ID: FC-SER-001 | PDF | Free Access
+Resource ID: FC-SER-001 | PDF
 </p>
 
 <a class="button"
 href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/free-resources/FC-SER-001_The_Miracle_in_Your_Last_Meal.pdf"
 target="_blank"
 rel="noopener noreferrer">
+
 Download Free PDF
+
 </a>
 
 </article>
 
 <article class="card">
 
-<p class="resource-label">TEACHING RESOURCE</p>
-
-<h3>The Doctrine of Balaam</h3>
-
-<p>
-When God's People Compromise With the World.
+<p class="resource-label free-label">
+FREE BIBLE STUDY
 </p>
-
-<p class="small">
-Included in member viewing.
-Downloads require separate support.
-</p>
-
-<a class="button" href="balaam.html">
-Resource Details
-</a>
-
-</article>
-
-</div>
-</section>
-
-<!-- BIBLE STUDIES -->
-
-<section id="bible-studies"
-class="library-category"
-role="tabpanel"
-aria-labelledby="tab-bible-studies"
-hidden>
-
-<h2>Bible Studies</h2>
-
-<p>
-Structured studies for churches, groups
-and individual believers.
-</p>
-
-<div class="resource-grid">
-
-<article class="card">
-
-<p class="resource-label">FREE STUDY</p>
 
 <h3>10 Warning Signs of Spiritual Compromise</h3>
 
 <p>
-A study guide for individuals and groups.
+A biblical study guide for individuals
+and Christian groups.
 </p>
 
 <a class="button"
 href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/bible-studies/10-warning-signs-of-spiritual-compromise.pdf"
 target="_blank"
 rel="noopener noreferrer">
+
 Download Free PDF
+
 </a>
 
 </article>
 
 </div>
+
 </section>
 
-<!-- CHRISTIAN LIVING -->
+<!-- 2. DEVOTIONALS -->
+
+<section id="devotionals"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-devotionals"
+hidden>
+
+<h2>Devotionals</h2>
+
+<p>
+Daily biblical reflections, encouragement
+and spiritual nourishment.
+</p>
+
+<div class="resource-grid"
+id="devotionals-resources">
+</div>
+
+<div class="library-empty">
+
+<h3>New Devotionals Coming Soon</h3>
+
+<p>
+Strengthen your daily walk with God
+through Scripture and reflection.
+</p>
+
+</div>
+
+</section>
+
+<!-- 3. PRAYER GUIDES -->
+
+<section id="prayer-guides"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-prayer-guides"
+hidden>
+
+<h2>Prayer Guides</h2>
+
+<p>
+Scripture-based prayer points,
+intercession and spiritual warfare guides.
+</p>
+
+<div class="resource-grid"
+id="prayer-guides-resources">
+</div>
+
+<div class="library-empty">
+
+<h3>New Prayer Guides Coming Soon</h3>
+
+<p>
+Develop a consistent and effective
+prayer life.
+</p>
+
+</div>
+
+</section>
+
+<!-- 4. AUDIO MESSAGES -->
+
+<section id="audio-messages"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-audio-messages"
+hidden>
+
+<h2>Audio Messages</h2>
+
+<p>
+Listen to inspiring sermons,
+biblical teachings and messages of faith.
+</p>
+
+<div class="resource-grid"
+id="audio-messages-resources">
+</div>
+
+<div class="library-empty">
+
+<h3>Audio Messages Coming Soon</h3>
+
+<p>
+Listen to Christian teaching
+wherever you are.
+</p>
+
+</div>
+
+</section>
+
+<!-- 5. CHRISTIAN LIVING -->
 
 <section id="christian-living"
 class="library-category"
@@ -360,22 +708,182 @@ hidden>
 
 <p>
 Practical biblical guidance for everyday
-decisions and spiritual growth.
+decisions, relationships and spiritual growth.
 </p>
+
+<div class="resource-grid"
+id="christian-living-resources">
+</div>
 
 <div class="library-empty">
 
 <h3>New Resources Coming Soon</h3>
 
 <p>
-Discover practical teachings for living
-a victorious Christian life.
+Discover practical teachings for
+living a victorious Christian life.
 </p>
 
 </div>
+
 </section>
 
-<!-- LEADERSHIP -->
+<!-- 6. SUNDAY SCHOOL -->
+
+<section id="sunday-school"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-sunday-school"
+hidden>
+
+<h2>Sunday School</h2>
+
+<p>
+Structured biblical lessons for churches,
+Sunday school teachers and Christian groups.
+</p>
+
+<div class="resource-grid"
+id="sunday-school-resources">
+</div>
+
+<div class="library-empty">
+
+<h3>Sunday School Lessons Coming Soon</h3>
+
+<p>
+Explore biblical doctrines and
+practical Christian lessons.
+</p>
+
+</div>
+
+</section>
+
+<!-- 7. SERMONS -->
+
+<section id="sermons"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-sermons"
+hidden>
+
+<h2>Sermons</h2>
+
+<p>
+Bible-centred messages for preaching,
+teaching and personal study.
+</p>
+
+<div class="resource-grid"
+id="sermons-resources">
+
+<article class="card">
+
+<p class="resource-label free-label">
+FREE SERMON
+</p>
+
+<h3>The Miracle in Your Last Meal</h3>
+
+<p>
+A message of faith, obedience,
+divine provision and trusting God
+in difficult circumstances.
+</p>
+
+<p class="small">
+Resource ID: FC-SER-001 | PDF | Free Access
+</p>
+
+<a class="button"
+href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/free-resources/FC-SER-001_The_Miracle_in_Your_Last_Meal.pdf"
+target="_blank"
+rel="noopener noreferrer">
+
+Download Free PDF
+
+</a>
+
+</article>
+
+<article class="card">
+
+<p class="resource-label member-label">
+TEACHING RESOURCE
+</p>
+
+<h3>The Doctrine of Balaam</h3>
+
+<p>
+When God's People Compromise
+With the World.
+</p>
+
+<p class="small">
+Included in member viewing.
+Downloads require separate support.
+</p>
+
+<a class="button" href="balaam.html">
+
+Resource Details
+
+</a>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- 8. BIBLE STUDIES -->
+
+<section id="bible-studies"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-bible-studies"
+hidden>
+
+<h2>Bible Studies</h2>
+
+<p>
+Structured biblical studies for churches,
+Christian groups and individual believers.
+</p>
+
+<div class="resource-grid"
+id="bible-studies-resources">
+
+<article class="card">
+
+<p class="resource-label free-label">
+FREE STUDY
+</p>
+
+<h3>10 Warning Signs of Spiritual Compromise</h3>
+
+<p>
+A biblical study guide for individuals
+and Christian groups.
+</p>
+
+<a class="button"
+href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/bible-studies/10-warning-signs-of-spiritual-compromise.pdf"
+target="_blank"
+rel="noopener noreferrer">
+
+Download Free PDF
+
+</a>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- 9. LEADERSHIP -->
 
 <section id="leadership"
 class="library-category"
@@ -386,23 +894,28 @@ hidden>
 <h2>Leadership</h2>
 
 <p>
-Resources for pastors, ministers
-and Christian leaders.
+Biblical leadership resources for pastors,
+ministers and Christian leaders.
 </p>
+
+<div class="resource-grid"
+id="leadership-resources">
+</div>
 
 <div class="library-empty">
 
-<h3>New Resources Coming Soon</h3>
+<h3>Leadership Resources Coming Soon</h3>
 
 <p>
-Biblical leadership and ministry
-development materials.
+Develop biblical leadership principles
+and effective ministry skills.
 </p>
 
 </div>
+
 </section>
 
-<!-- DISCIPLESHIP -->
+<!-- 10. DISCIPLESHIP -->
 
 <section id="discipleship"
 class="library-category"
@@ -413,13 +926,17 @@ hidden>
 <h2>Discipleship</h2>
 
 <p>
-Materials that encourage spiritual
-maturity and faithful living.
+Teaching materials that encourage spiritual
+maturity and faithful Christian living.
 </p>
+
+<div class="resource-grid"
+id="discipleship-resources">
+</div>
 
 <div class="library-empty">
 
-<h3>New Resources Coming Soon</h3>
+<h3>Discipleship Resources Coming Soon</h3>
 
 <p>
 Grow in faith, biblical understanding
@@ -427,9 +944,43 @@ and spiritual maturity.
 </p>
 
 </div>
+
 </section>
 
-<!-- WEALTH AND STEWARDSHIP -->
+<!-- 11. EBOOKS -->
+
+<section id="ebooks"
+class="library-category"
+role="tabpanel"
+aria-labelledby="tab-ebooks"
+hidden>
+
+<h2>eBooks</h2>
+
+<p>
+Christian books, biblical teaching manuals
+and ministry publications.
+</p>
+
+<div class="resource-grid"
+id="ebooks-resources">
+</div>
+
+<div class="library-empty">
+
+<h3>Christian eBooks Coming Soon</h3>
+
+<p>
+Explore publications designed to
+strengthen your faith and equip
+you for Christian ministry.
+</p>
+
+</div>
+
+</section>
+
+<!-- 12. WEALTH AND STEWARDSHIP -->
 
 <section id="wealth-stewardship"
 class="library-category"
@@ -440,55 +991,83 @@ hidden>
 <h2>Wealth &amp; Stewardship</h2>
 
 <p>
-Biblical principles for money, work,
-generosity and stewardship.
+Biblical principles for money,
+work, generosity and stewardship.
 </p>
+
+<div class="resource-grid"
+id="wealth-stewardship-resources">
+</div>
 
 <div class="library-empty">
 
-<h3>New Resources Coming Soon</h3>
+<h3>Stewardship Resources Coming Soon</h3>
 
 <p>
 Discover biblical principles of
-financial wisdom and faithful stewardship.
+financial wisdom, generosity
+and faithful stewardship.
 </p>
 
 </div>
+
 </section>
 
 </div>
+
+</div>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="footer">
+
 <div class="container footer-grid">
 
 <div>
+
 <strong>FAITH CLINIC</strong><br>
+
 Where Faith Meets Everyday Life.
+
 </div>
 
 <div>
+
 &copy; 2026 Faith Clinic &middot;
+
 <a href="privacy.html">Privacy</a> &middot;
+
 <a href="terms.html">Terms</a>
+
 </div>
 
 </div>
+
 </footer>
 
+<!-- INTERACTIVE RESOURCE TABS -->
+
 <script>
+
+"use strict";
 
 const tabs = Array.from(
   document.querySelectorAll(".library-tab")
 );
 
-const panels = document.querySelectorAll(
-  ".library-category"
+const panels = Array.from(
+  document.querySelectorAll(".library-category")
 );
 
-function openCategory(category, updateHash = true) {
+function openCategory(
+  category,
+  updateHash = true,
+  scrollToContent = false
+) {
 
   const selectedTab = tabs.find(
     tab => tab.dataset.category === category
@@ -512,58 +1091,127 @@ function openCategory(category, updateHash = true) {
 
   });
 
+  document.querySelectorAll(
+    '[role="tablist"]'
+  ).forEach(group => {
+
+    const groupTabs = Array.from(
+      group.querySelectorAll('[role="tab"]')
+    );
+
+    if (!groupTabs.includes(selectedTab)
+        && groupTabs.length) {
+
+      groupTabs[0].tabIndex = 0;
+
+    }
+
+  });
+
   panels.forEach(panel => {
+
     panel.hidden = panel.id !== category;
+
   });
 
   try {
+
     sessionStorage.setItem(
       "faithClinicLibraryCategory",
       category
     );
+
   } catch (error) {
+
     // Tabs remain functional without storage.
+
   }
 
   if (updateHash) {
+
     history.replaceState(
       null,
       "",
       "#" + category
     );
+
+  }
+
+  if (scrollToContent) {
+
+    const panel = document.getElementById(
+      category
+    );
+
+    if (panel) {
+
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    }
+
   }
 
 }
 
-tabs.forEach((tab, index) => {
+tabs.forEach(tab => {
 
   tab.addEventListener("click", () => {
-    openCategory(tab.dataset.category);
+
+    openCategory(
+      tab.dataset.category,
+      true,
+      true
+    );
+
   });
 
   tab.addEventListener("keydown", event => {
 
+    const groupTabs = Array.from(
+      tab.closest('[role="tablist"]')
+      .querySelectorAll('[role="tab"]')
+    );
+
+    const index = groupTabs.indexOf(tab);
+
     let nextIndex;
 
     if (event.key === "ArrowRight") {
-      nextIndex = (index + 1) % tabs.length;
-    } else if (event.key === "ArrowLeft") {
+
       nextIndex =
-        (index - 1 + tabs.length) % tabs.length;
+        (index + 1) % groupTabs.length;
+
+    } else if (event.key === "ArrowLeft") {
+
+      nextIndex =
+        (index - 1 + groupTabs.length)
+        % groupTabs.length;
+
     } else if (event.key === "Home") {
+
       nextIndex = 0;
+
     } else if (event.key === "End") {
-      nextIndex = tabs.length - 1;
+
+      nextIndex = groupTabs.length - 1;
+
     } else {
+
       return;
+
     }
 
     event.preventDefault();
 
-    tabs[nextIndex].focus();
+    groupTabs[nextIndex].focus();
 
     openCategory(
-      tabs[nextIndex].dataset.category
+      groupTabs[nextIndex].dataset.category,
+      true,
+      false
     );
 
   });
@@ -573,32 +1221,50 @@ tabs.forEach((tab, index) => {
 let savedCategory = null;
 
 try {
+
   savedCategory = sessionStorage.getItem(
     "faithClinicLibraryCategory"
   );
+
 } catch (error) {
-  // Use default category.
+
+  // Use the default category.
+
 }
 
 const hashCategory =
   window.location.hash.substring(1);
 
-const initialCategory =
-  [hashCategory, savedCategory, "sermons"]
-  .find(category =>
-    tabs.some(
-      tab => tab.dataset.category === category
-    )
-  );
+const initialCategory = [
 
-openCategory(initialCategory, false);
+  hashCategory,
+  savedCategory,
+  "free-resources"
+
+].find(category =>
+
+  tabs.some(
+    tab => tab.dataset.category === category
+  )
+
+);
+
+openCategory(
+  initialCategory,
+  false,
+  false
+);
 
 window.addEventListener("hashchange", () => {
 
   const category =
     window.location.hash.substring(1);
 
-  openCategory(category, false);
+  openCategory(
+    category,
+    false,
+    false
+  );
 
 });
 
