@@ -3,7 +3,7 @@
 // FAITH CLINIC MEMBERSHIP AUTHENTICATION
 // Supabase Authentication System
 
-const SUPABASE_URL =
+const SUPABASE_URL = 
   "https://tespnsktrxjfyteqhios.supabase.co";
 
 const SUPABASE_KEY =
