@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
           await client.auth.signUp({
             email: email,
             password: password,
-            options: {
+            options: { 
               data: {
                 full_name: data.full_name ||
                   data.fullName || data.name || ""
