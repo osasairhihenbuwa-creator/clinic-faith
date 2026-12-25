@@ -1,172 +1,292 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>My Account | FAITH CLINIC</title>
-  <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Account | FAITH CLINIC</title>
+    <link rel="icon" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
 <header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="index.html">
-      <img src="assets/faith-clinic-logo.svg" alt="Faith Clinic">
-    </a>
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <img src="assets/faith-clinic-logo.svg"
+                 alt="Faith Clinic">
+        </a>
 
-    <nav>
-      <a href="library.html">Resource Library</a>
-      <a href="subscribe.html">Subscribe</a>
-      <a href="index.html">Home</a>
-    </nav>
-  </div>
+        <nav>
+            <a href="library.html">Resource Library</a>
+            <a href="subscribe.html">Subscribe</a>
+            <a href="index.html">Home</a>
+        </nav>
+    </div>
 </header>
 
 <main>
-  <div class="auth-shell">
+    <div class="auth-shell">
 
-    <p class="eyebrow">FAITH CLINIC</p>
+        <p class="eyebrow">FAITH CLINIC</p>
 
-    <h1>My Account</h1>
+        <h1>My Account</h1>
 
-    <p id="accountInfo" role="status">
-      Checking your account...
-    </p>
-<div id="adminContent" hidden>
+        <p id="accountInfo" role="status" aria-live="polite">
+            Checking your account...
+        </p>
 
-  <h2>Administrator Dashboard</h2>
+        <div id="memberContent" hidden>
 
-  <p>Administrator access is active.</p>
+            <h2>Membership Details</h2>
 
-  <a class="button" href="community-admin.html">
-    Manage Community Discussions
-  </a>
+            <p>
+                <strong>Full Name:</strong>
+                <span id="memberName"></span>
+            </p>
 
-  <br><br>
+            <p>
+                <strong>Email Address:</strong>
+                <span id="memberEmail"></span>
+            </p>
 
-</div>
-    <div id="memberContent" hidden>
+            <p>
+                <strong>Account Role:</strong>
+                <span id="memberRole"></span>
+            </p>
 
-      <a class="button" href="library.html">
-        Explore resources
-      </a>
+            <p>
+                <strong>Subscription Status:</strong>
+                <span id="subscriptionStatus"></span>
+            </p>
 
-      <button class="button secondary"
-              id="logout"
-              type="button">
-        Log out
-      </button>
+            <div id="adminContent" hidden>
+
+                <h2>Administrator Dashboard</h2>
+
+                <p>Administrator access is active.</p>
+
+                <a class="button" href="admin-dashboard.html">
+                    Administration Dashboard
+                </a>
+
+                <br><br>
+
+                <a class="button" href="community-admin.html">
+                    Manage Community Discussions
+                </a>
+
+                <br><br>
+
+            </div>
+
+            <a class="button" href="library.html">
+                Explore Resources
+            </a>
+
+            <br><br>
+
+            <a class="button secondary" href="subscribe.html">
+                Manage Subscription
+            </a>
+
+            <br><br>
+
+            <button class="button secondary"
+                    id="logout"
+                    type="button">
+                Log Out
+            </button>
+
+        </div>
 
     </div>
-
-  </div>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 "use strict";
 
-const SUPABASE_URL =
-  "https://tespnsktrxjfyteqhios.supabase.co";
+// FAITH CLINIC ACCOUNT AUTHENTICATION
+// Cloudflare Workers and D1 Database
 
-const SUPABASE_KEY =
-  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+const accountInfo =
+    document.getElementById("accountInfo");
+
+const memberContent =
+    document.getElementById("memberContent");
+
+const adminContent =
+    document.getElementById("adminContent");
+
+const logout =
+    document.getElementById("logout");
+
 
 async function initializeAccount() {
 
-  const accountInfo =
-    document.getElementById("accountInfo");
+    try {
 
-  const memberContent =
-    document.getElementById("memberContent");
+        const response = await fetch("/api/me", {
 
-  const logout =
-    document.getElementById("logout");
+            method: "GET",
 
-  try {
+            credentials: "same-origin",
 
-    if (!window.supabase) {
-      throw new Error(
-        "Authentication service could not load."
-      );
-    }
+            headers: {
+                "Accept": "application/json"
+            },
 
-    const client = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY,
-      {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true
+            cache: "no-store"
+
+        });
+
+        if (response.status === 401) {
+
+            accountInfo.textContent =
+                "You are not logged in.";
+
+            window.location.replace("member-login.html");
+
+            return;
+
         }
-      }
-    );
 
-    const { data, error } =
-      await client.auth.getUser();
+        if (!response.ok) {
 
-    if (error || !data.user) {
+            throw new Error(
+                "Account verification failed. HTTP " +
+                response.status
+            );
 
-      accountInfo.textContent =
-        "You are not logged in.";
+        }
 
-      window.location.replace("member-login.html");
+        const result = await response.json();
 
-      return;
+        if (
+            result.success === false ||
+            result.ok === false ||
+            result.authenticated === false
+        ) {
+
+            throw new Error(
+                result.message ||
+                result.error ||
+                "Account authentication failed."
+            );
+
+        }
+
+        const member =
+            result.member ||
+            result.user ||
+            result.data?.member ||
+            result.data?.user ||
+            result.data ||
+            result;
+
+        if (!member || !member.email) {
+
+            throw new Error(
+                "The server did not return valid member details."
+            );
+
+        }
+
+        const name =
+            member.full_name ||
+            member.fullName ||
+            member.name ||
+            member.email;
+
+        const role =
+            member.role || "member";
+
+        const subscription =
+            member.subscription_status ||
+            member.subscriptionStatus ||
+            member.subscription?.status ||
+            result.subscription?.status ||
+            "Not available";
+
+        document.getElementById(
+            "memberName"
+        ).textContent = name;
+
+        document.getElementById(
+            "memberEmail"
+        ).textContent = member.email;
+
+        document.getElementById(
+            "memberRole"
+        ).textContent = role;
+
+        document.getElementById(
+            "subscriptionStatus"
+        ).textContent = subscription;
+
+        const isAdmin = role === "admin";
+
+        accountInfo.textContent = isAdmin
+            ? "Welcome, Administrator " + name + "!"
+            : "Welcome, " + name + "! You are logged in.";
+
+        adminContent.hidden = !isAdmin;
+
+        memberContent.hidden = false;
+
+    } catch (error) {
+
+        accountInfo.textContent = error.message;
+
+        memberContent.hidden = true;
+
+        console.error("Account error:", error);
+
     }
 
-    const user = data.user;
-
-    const name =
-      user.user_metadata?.full_name || user.email;
-
-    accountInfo.textContent =
-      "Welcome, " + name + "! You are logged in.";
-
-    memberContent.hidden = false;
-const adminContent =
-  document.getElementById("adminContent");
-
-const isAdmin =
-  user.app_metadata?.role === "admin";
-
-adminContent.hidden = !isAdmin;
-
-if (isAdmin) {
-  accountInfo.textContent =
-    "Welcome, Administrator " + name +
-    "! You are logged in.";
 }
-    logout.addEventListener("click", async () => {
 
-      logout.disabled = true;
 
-      const { error } =
-        await client.auth.signOut();
+logout.addEventListener("click", async () => {
 
-      if (error) {
+    logout.disabled = true;
+
+    try {
+
+        const response = await fetch("/api/logout", {
+
+            method: "POST",
+
+            credentials: "same-origin",
+
+            headers: {
+                "Accept": "application/json"
+            }
+
+        });
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Logout failed. HTTP " +
+                response.status
+            );
+
+        }
+
+        window.location.replace("member-login.html");
+
+    } catch (error) {
+
         accountInfo.textContent = error.message;
+
         logout.disabled = false;
-        return;
-      }
 
-      window.location.replace("member-login.html");
+    }
 
-    });
+});
 
-  } catch (error) {
-
-    accountInfo.textContent = error.message;
-
-    console.error("Account error:", error);
-
-  }
-
-}
 
 initializeAccount();
 
