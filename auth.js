@@ -1,157 +1,182 @@
+
 "use strict";
 
 // FAITH CLINIC MEMBERSHIP AUTHENTICATION
-// Supabase Authentication System
+// Cloudflare Workers and D1 Database
 
-const SUPABASE_URL = 
-  "https://tespnsktrxjfyteqhios.supabase.co";
+document.addEventListener("DOMContentLoaded", () => {
 
-const SUPABASE_KEY =
-  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz"; 
+    const form = document.querySelector("#authForm");
+    const status = document.querySelector("#status");
 
-document.addEventListener("DOMContentLoaded", () => { 
+    if (!form) return;
 
-  const form = document.querySelector("#authForm");
-  const status = document.querySelector("#status");
+    form.addEventListener("submit", async (event) => {
 
-  if (!form) return; 
- 
-  if (!window.supabase) {
-    if (status) { 
-      status.textContent =
-        "Authentication service could not load.";
-    }
-    return;
-  }
+        event.preventDefault();
 
-  const client = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    }
-  );
-
-  form.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    const button = form.querySelector(
-      'button[type="submit"]'
-    );
-
-    const action = form.dataset.action;
-    const data = Object.fromEntries(new FormData(form));
-
-    const email = String(data.email || "").trim();
-    const password = String(data.password || "");
-
-    if (button) button.disabled = true;
-
-    if (status) {
-      status.textContent = "Please wait...";
-    }
-
-    try {
-
-      if (!email || password.length < 8) {
-        throw new Error(
-          "Enter a valid email and at least 8 password characters."
+        const button = form.querySelector(
+            'button[type="submit"]'
         );
-      }
 
-      if (action === "register") {
+        const action = form.dataset.action;
+        const data = Object.fromEntries(new FormData(form));
 
-        const { data: result, error } =
-          await client.auth.signUp({
-            email: email,
-            password: password,
-            options: { 
-              data: {
-                full_name: data.full_name ||
-                  data.fullName || data.name || ""
-              },
-              emailRedirectTo:
-                window.location.origin + "/account.html"
-            }
-          });
+        const email = String(data.email || "").trim();
+        const password = String(data.password || "");
 
-        if (error) throw error;
+        if (button) button.disabled = true;
 
-        if (!result.session) {
-
-          if (status) {
-            status.textContent =
-              "Please check your email to confirm your registration.";
-          }
-
-          form.reset();
-          return;
+        if (status) {
+            status.textContent = "Please wait...";
         }
 
-     } else if (
-  action === "login" ||
-  action === "admin-login"
-) {
+        try {
 
-  const { data: result, error } =
-    await client.auth.signInWithPassword({
-      email: email,
-      password: password
+            if (!email || password.length < 8) {
+                throw new Error(
+                    "Enter a valid email and at least 8 password characters."
+                );
+            }
+
+            let endpoint;
+
+            if (action === "register") {
+
+                endpoint = "/api/register";
+
+            } else if (action === "login") {
+
+                endpoint = "/api/login";
+
+            } else {
+
+                throw new Error(
+                    "Invalid member authentication action."
+                );
+
+            }
+
+            const fullName =
+                data.full_name ||
+                data.fullName ||
+                data.name ||
+                "";
+
+            const payload = {
+                ...data,
+                email,
+                password,
+                name: fullName,
+                full_name: fullName
+            };
+
+            const response = await fetch(endpoint, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+
+                credentials: "same-origin",
+
+                body: JSON.stringify(payload)
+
+            });
+
+            let result;
+
+            try {
+
+                result = await response.json();
+
+            } catch {
+
+                throw new Error(
+                    "Invalid server response. HTTP " +
+                    response.status
+                );
+
+            }
+
+            if (
+                !response.ok ||
+                result.success === false ||
+                result.ok === false
+            ) {
+
+                throw new Error(
+                    result.message ||
+                    result.error ||
+                    "Authentication failed. HTTP " +
+                    response.status
+                );
+
+            }
+
+            // Verify that the session is active.
+
+            const sessionResponse = await fetch("/api/me", {
+
+                method: "GET",
+
+                credentials: "same-origin",
+
+                headers: {
+                    "Accept": "application/json"
+                },
+
+                cache: "no-store"
+
+            });
+
+            if (!sessionResponse.ok) {
+
+                if (action === "register") {
+
+                    if (status) {
+                        status.textContent =
+                            "Registration successful. Please log in.";
+                    }
+
+                    window.location.replace("member-login.html");
+                    return;
+
+                }
+
+                throw new Error(
+                    "Login accepted, but session verification failed. HTTP " +
+                    sessionResponse.status
+                );
+
+            }
+
+            if (status) {
+                status.textContent =
+                    "Authentication successful.";
+            }
+
+            window.location.replace("account.html");
+
+        } catch (error) {
+
+            if (status) {
+                status.textContent = error.message;
+            }
+
+            console.error(
+                "Authentication error:",
+                error
+            );
+
+        } finally {
+
+            if (button) button.disabled = false;
+
+        }
+
     });
-
-  if (error) throw error;
-
-  if (action === "admin-login") {
-
-    const role = result.user?.app_metadata?.role;
-
-    if (role !== "admin") {
-
-      await client.auth.signOut();
-
-      throw new Error(
-        "Access denied. Administrator privileges required."
-      );
-
-    }
-
-   window.location.replace("community-admin.html");
-    return;
-
-  }
-
-      } else {
-
-        throw new Error("Invalid authentication action.");
-
-      }
-
-      if (status) {
-        status.textContent =
-          "Authentication successful.";
-      }
-
-      window.location.replace("account.html");
-
-    } catch (error) {
-
-      if (status) {
-        status.textContent = error.message;
-      }
-
-      console.error("Authentication error:", error);
-
-    } finally {
-
-      if (button) button.disabled = false;
-
-    }
-
-  });
 
 });
