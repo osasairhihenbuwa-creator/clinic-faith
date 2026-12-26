@@ -7,7 +7,7 @@
 
 <title>Resource Library | Faith Clinic</title>
 
-<link rel="icon" href="assets/favicon.svg">
+<link rel="icon" href="assets/favicon.svg"> 
 <link rel="stylesheet" href="styles.css">
 
 <style>
@@ -2289,7 +2289,7 @@ function resourceCard(row) {
 
 // LOAD RESOURCES FROM WORKER AND R2
 
-async function loadCategory(category) {
+async function loadCategory(category)  {
 
   if (!categories.has(category)) {
 
@@ -2324,11 +2324,14 @@ async function loadCategory(category) {
 
   try {
 
+    const token = await accessToken();
+
     const response = await request(
 
       "/resources?category=" +
 
-      encodeURIComponent(category)
+      encodeURIComponent(category),
+      token
 
     );
 
@@ -2513,7 +2516,7 @@ window.addEventListener(
 
 );
 
-window.addEventListener(
+window.addEventListener( 
 
   "focus",
 
