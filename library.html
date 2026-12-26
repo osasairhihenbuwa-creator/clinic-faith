@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 
-<style> 
+<style>
 
 .library-heading {
   margin-bottom: 25px;
@@ -40,7 +40,7 @@
 
 .library-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 12px;
   margin: 18px 0 30px;
 }
@@ -115,6 +115,10 @@
   box-sizing: border-box;
 }
 
+.resource-grid:empty {
+  display: none;
+}
+
 .resource-label {
   display: inline-block;
   padding: 6px 12px;
@@ -158,6 +162,29 @@
   margin-top: 15px;
 }
 
+.library-load-status:not(:empty) {
+  padding: 12px 16px;
+  margin: 18px 0 8px;
+  border-left: 4px solid #d5b46c;
+  background: #faf8f3;
+  color: #17324d;
+  border-radius: 5px;
+}
+
+.library-load-status:empty {
+  display: none;
+}
+
+.resource-message {
+  min-height: 1.3em;
+  font-size: 14px;
+}
+
+.resource-grid .button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
 @media (max-width: 650px) {
 
   .library-tabs {
@@ -190,15 +217,17 @@
 <div class="container nav">
 
 <a class="brand" href="index.html">
-<img src="assets/faith-clinic-logo.svg"
-alt="Faith Clinic">
+<img src="assets/faith-clinic-logo.svg" alt="Faith Clinic">
 </a>
 
 <nav aria-label="Main navigation">
 
 <a href="register.html">Register</a>
+
 <a href="member-login.html">Member Login</a>
+
 <a href="community.html">Community</a>
+
 <a href="account.html">My Account</a>
 
 <a href="library.html" aria-current="page">
@@ -206,7 +235,9 @@ Resource Library
 </a>
 
 <a href="index.html#leaders">For Leaders</a>
+
 <a href="about.html">About</a>
+
 <a href="index.html#contact">Contact</a>
 
 <a class="nav-button" href="subscribe.html">
@@ -242,11 +273,10 @@ and ministry.
 </p>
 
 <p>
-Access free Christian resources or
-become a registered member to explore
-exclusive teaching and ministry materials.
-Eligible downloads may require a separate
-support payment.
+Access free Christian resources or subscribe
+to explore exclusive teaching and ministry
+materials. Some resources may require a
+separate support payment.
 </p>
 
 <div class="library-actions">
@@ -282,7 +312,7 @@ available Christian resources.
 
 </div>
 
-<!-- PUBLIC ACCESS GROUP -->
+<!-- PUBLIC ACCESS RESOURCES -->
 
 <div class="access-group">
 
@@ -345,20 +375,6 @@ data-category="prayer-guides">
 
 <button type="button"
 class="library-tab"
-id="tab-audio-messages"
-role="tab"
-aria-selected="false"
-aria-controls="audio-messages"
-data-category="audio-messages">
-
-<span class="tab-icon" aria-hidden="true">🎧</span>
-<span>Audio Messages</span>
-<span class="tab-access">Public Access</span>
-
-</button>
-
-<button type="button"
-class="library-tab"
 id="tab-christian-living"
 role="tab"
 aria-selected="false"
@@ -371,25 +387,11 @@ data-category="christian-living">
 
 </button>
 
-<button type="button"
-class="library-tab"
-id="tab-sunday-school"
-role="tab"
-aria-selected="false"
-aria-controls="sunday-school"
-data-category="sunday-school">
-
-<span class="tab-icon" aria-hidden="true">🏫</span>
-<span>Sunday School</span>
-<span class="tab-access">Public Access</span>
-
-</button>
-
 </div>
 
 </div>
 
-<!-- MEMBERS ACCESS GROUP -->
+<!-- MEMBERS RESOURCE LIBRARY -->
 
 <div class="access-group">
 
@@ -399,7 +401,7 @@ data-category="sunday-school">
 
 <p>
 Explore teaching and ministry resources,
-including exclusive member materials
+including exclusive subscriber materials
 and selected free resources.
 </p>
 
@@ -419,7 +421,7 @@ data-category="sermons">
 
 <span class="tab-icon" aria-hidden="true">🎙️</span>
 <span>Sermons</span>
-<span class="tab-access">Member &amp; Free Resources</span>
+<span class="tab-access">Free &amp; Subscriber Resources</span>
 
 </button>
 
@@ -433,7 +435,7 @@ data-category="bible-studies">
 
 <span class="tab-icon" aria-hidden="true">📚</span>
 <span>Bible Studies</span>
-<span class="tab-access">Member &amp; Free Resources</span>
+<span class="tab-access">Subscribers</span>
 
 </button>
 
@@ -447,7 +449,7 @@ data-category="leadership">
 
 <span class="tab-icon" aria-hidden="true">👥</span>
 <span>Leadership</span>
-<span class="tab-access">Members Access</span>
+<span class="tab-access">Subscribers</span>
 
 </button>
 
@@ -461,7 +463,7 @@ data-category="discipleship">
 
 <span class="tab-icon" aria-hidden="true">🌱</span>
 <span>Discipleship</span>
-<span class="tab-access">Members Access</span>
+<span class="tab-access">Subscribers</span>
 
 </button>
 
@@ -475,7 +477,7 @@ data-category="ebooks">
 
 <span class="tab-icon" aria-hidden="true">📕</span>
 <span>eBooks</span>
-<span class="tab-access">Members Access</span>
+<span class="tab-access">Subscribers</span>
 
 </button>
 
@@ -489,7 +491,35 @@ data-category="wealth-stewardship">
 
 <span class="tab-icon" aria-hidden="true">💼</span>
 <span>Wealth &amp; Stewardship</span>
-<span class="tab-access">Members Access</span>
+<span class="tab-access">Subscribers</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-audio-messages"
+role="tab"
+aria-selected="false"
+aria-controls="audio-messages"
+data-category="audio-messages">
+
+<span class="tab-icon" aria-hidden="true">🎧</span>
+<span>Audio Messages</span>
+<span class="tab-access">Subscribers</span>
+
+</button>
+
+<button type="button"
+class="library-tab"
+id="tab-sunday-school"
+role="tab"
+aria-selected="false"
+aria-controls="sunday-school"
+data-category="sunday-school">
+
+<span class="tab-icon" aria-hidden="true">🏫</span>
+<span>Sunday School</span>
+<span class="tab-access">Subscribers</span>
 
 </button>
 
@@ -497,27 +527,33 @@ data-category="wealth-stewardship">
 
 </div>
 
-<!-- MEMBERSHIP INFORMATION -->
+<!-- MEMBERSHIP STATUS -->
 
-<div class="membership-notice">
+<div class="membership-notice" id="membership-notice">
 
-<h3>Become a FAITH CLINIC Member</h3>
+<h3>Membership &amp; Subscription</h3>
+
+<p id="membership-status"
+role="status"
+aria-live="polite">
+
+Checking your account…
+
+</p>
 
 <p>
-Register to explore exclusive biblical
-teachings, ministry resources and
-participate in our Christian community.
+Register or sign in to your account.
+An active subscription is required
+for subscriber resources.
 </p>
 
 <div class="library-actions">
 
-<a class="button" href="register.html">
-Register
-</a>
+<a class="button" href="register.html">Register</a>
 
-<a class="button" href="member-login.html">
-Member Login
-</a>
+<a class="button" href="member-login.html">Member Login</a>
+
+<a class="button" href="subscribe.html">Subscribe</a>
 
 </div>
 
@@ -527,7 +563,11 @@ Member Login
 
 <div class="library-content" id="library-content">
 
-<!-- 1. FREE RESOURCES -->
+<noscript>
+Please enable JavaScript to load the resource library.
+</noscript>
+
+<!-- FREE RESOURCES -->
 
 <section id="free-resources"
 class="library-category"
@@ -541,7 +581,13 @@ Complimentary Christian teaching materials
 available to everyone.
 </p>
 
-<div class="resource-grid">
+<div class="library-load-status"
+id="free-resources-status"
+role="status"
+aria-live="polite"></div>
+
+<div class="resource-grid"
+id="free-resources-resources">
 
 <article class="card">
 
@@ -600,7 +646,7 @@ Download Free PDF
 
 </section>
 
-<!-- 2. DEVOTIONALS -->
+<!-- DEVOTIONALS -->
 
 <section id="devotionals"
 class="library-category"
@@ -615,24 +661,17 @@ Daily biblical reflections, encouragement
 and spiritual nourishment.
 </p>
 
+<div class="library-load-status"
+id="devotionals-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="devotionals-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>New Devotionals Coming Soon</h3>
-
-<p>
-Strengthen your daily walk with God
-through Scripture and reflection.
-</p>
-
-</div>
+id="devotionals-resources"></div>
 
 </section>
 
-<!-- 3. PRAYER GUIDES -->
+<!-- PRAYER GUIDES -->
 
 <section id="prayer-guides"
 class="library-category"
@@ -647,24 +686,17 @@ Scripture-based prayer points,
 intercession and spiritual warfare guides.
 </p>
 
+<div class="library-load-status"
+id="prayer-guides-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="prayer-guides-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>New Prayer Guides Coming Soon</h3>
-
-<p>
-Develop a consistent and effective
-prayer life.
-</p>
-
-</div>
+id="prayer-guides-resources"></div>
 
 </section>
 
-<!-- 4. AUDIO MESSAGES -->
+<!-- AUDIO MESSAGES -->
 
 <section id="audio-messages"
 class="library-category"
@@ -679,24 +711,17 @@ Listen to inspiring sermons,
 biblical teachings and messages of faith.
 </p>
 
+<div class="library-load-status"
+id="audio-messages-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="audio-messages-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>Audio Messages Coming Soon</h3>
-
-<p>
-Listen to Christian teaching
-wherever you are.
-</p>
-
-</div>
+id="audio-messages-resources"></div>
 
 </section>
 
-<!-- 5. CHRISTIAN LIVING -->
+<!-- CHRISTIAN LIVING -->
 
 <section id="christian-living"
 class="library-category"
@@ -711,24 +736,17 @@ Practical biblical guidance for everyday
 decisions, relationships and spiritual growth.
 </p>
 
+<div class="library-load-status"
+id="christian-living-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="christian-living-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>New Resources Coming Soon</h3>
-
-<p>
-Discover practical teachings for
-living a victorious Christian life.
-</p>
-
-</div>
+id="christian-living-resources"></div>
 
 </section>
 
-<!-- 6. SUNDAY SCHOOL -->
+<!-- SUNDAY SCHOOL -->
 
 <section id="sunday-school"
 class="library-category"
@@ -743,24 +761,17 @@ Structured biblical lessons for churches,
 Sunday school teachers and Christian groups.
 </p>
 
+<div class="library-load-status"
+id="sunday-school-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="sunday-school-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>Sunday School Lessons Coming Soon</h3>
-
-<p>
-Explore biblical doctrines and
-practical Christian lessons.
-</p>
-
-</div>
+id="sunday-school-resources"></div>
 
 </section>
 
-<!-- 7. SERMONS -->
+<!-- SERMONS -->
 
 <section id="sermons"
 class="library-category"
@@ -774,6 +785,11 @@ hidden>
 Bible-centred messages for preaching,
 teaching and personal study.
 </p>
+
+<div class="library-load-status"
+id="sermons-status"
+role="status"
+aria-live="polite"></div>
 
 <div class="resource-grid"
 id="sermons-resources">
@@ -816,8 +832,7 @@ TEACHING RESOURCE
 <h3>The Doctrine of Balaam</h3>
 
 <p>
-When God's People Compromise
-With the World.
+When God's People Compromise With the World.
 </p>
 
 <p class="small">
@@ -826,9 +841,7 @@ Downloads require separate support.
 </p>
 
 <a class="button" href="balaam.html">
-
 Resource Details
-
 </a>
 
 </article>
@@ -837,7 +850,7 @@ Resource Details
 
 </section>
 
-<!-- 8. BIBLE STUDIES -->
+<!-- BIBLE STUDIES -->
 
 <section id="bible-studies"
 class="library-category"
@@ -852,38 +865,17 @@ Structured biblical studies for churches,
 Christian groups and individual believers.
 </p>
 
+<div class="library-load-status"
+id="bible-studies-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="bible-studies-resources">
-
-<article class="card">
-
-<p class="resource-label free-label">
-FREE STUDY
-</p>
-
-<h3>10 Warning Signs of Spiritual Compromise</h3>
-
-<p>
-A biblical study guide for individuals
-and Christian groups.
-</p>
-
-<a class="button"
-href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/bible-studies/10-warning-signs-of-spiritual-compromise.pdf"
-target="_blank"
-rel="noopener noreferrer">
-
-Download Free PDF
-
-</a>
-
-</article>
-
-</div>
+id="bible-studies-resources"></div>
 
 </section>
 
-<!-- 9. LEADERSHIP -->
+<!-- LEADERSHIP -->
 
 <section id="leadership"
 class="library-category"
@@ -898,24 +890,17 @@ Biblical leadership resources for pastors,
 ministers and Christian leaders.
 </p>
 
+<div class="library-load-status"
+id="leadership-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="leadership-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>Leadership Resources Coming Soon</h3>
-
-<p>
-Develop biblical leadership principles
-and effective ministry skills.
-</p>
-
-</div>
+id="leadership-resources"></div>
 
 </section>
 
-<!-- 10. DISCIPLESHIP -->
+<!-- DISCIPLESHIP -->
 
 <section id="discipleship"
 class="library-category"
@@ -930,24 +915,17 @@ Teaching materials that encourage spiritual
 maturity and faithful Christian living.
 </p>
 
+<div class="library-load-status"
+id="discipleship-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="discipleship-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>Discipleship Resources Coming Soon</h3>
-
-<p>
-Grow in faith, biblical understanding
-and spiritual maturity.
-</p>
-
-</div>
+id="discipleship-resources"></div>
 
 </section>
 
-<!-- 11. EBOOKS -->
+<!-- EBOOKS -->
 
 <section id="ebooks"
 class="library-category"
@@ -962,25 +940,17 @@ Christian books, biblical teaching manuals
 and ministry publications.
 </p>
 
+<div class="library-load-status"
+id="ebooks-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="ebooks-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>Christian eBooks Coming Soon</h3>
-
-<p>
-Explore publications designed to
-strengthen your faith and equip
-you for Christian ministry.
-</p>
-
-</div>
+id="ebooks-resources"></div>
 
 </section>
 
-<!-- 12. WEALTH AND STEWARDSHIP -->
+<!-- WEALTH AND STEWARDSHIP -->
 
 <section id="wealth-stewardship"
 class="library-category"
@@ -995,21 +965,13 @@ Biblical principles for money,
 work, generosity and stewardship.
 </p>
 
+<div class="library-load-status"
+id="wealth-stewardship-status"
+role="status"
+aria-live="polite"></div>
+
 <div class="resource-grid"
-id="wealth-stewardship-resources">
-</div>
-
-<div class="library-empty">
-
-<h3>Stewardship Resources Coming Soon</h3>
-
-<p>
-Discover biblical principles of
-financial wisdom, generosity
-and faithful stewardship.
-</p>
-
-</div>
+id="wealth-stewardship-resources"></div>
 
 </section>
 
@@ -1137,11 +1099,17 @@ function openCategory(
 
   }
 
+  window.dispatchEvent(
+    new CustomEvent(
+      "faithclinic:category",
+      { detail: category }
+    )
+  );
+
   if (scrollToContent) {
 
-    const panel = document.getElementById(
-      category
-    );
+    const panel =
+      document.getElementById(category);
 
     if (panel) {
 
@@ -1228,7 +1196,7 @@ try {
 
 } catch (error) {
 
-  // Use the default category.
+  // Use default category.
 
 }
 
@@ -1257,11 +1225,8 @@ openCategory(
 
 window.addEventListener("hashchange", () => {
 
-  const category =
-    window.location.hash.substring(1);
-
   openCategory(
-    category,
+    window.location.hash.substring(1),
     false,
     false
   );
@@ -1270,5 +1235,1298 @@ window.addEventListener("hashchange", () => {
 
 </script>
 
+<!-- SUPABASE AND RESOURCE LIBRARY INTEGRATION -->
+
+<script type="module">
+
+const SUPABASE_URL =
+  "https://tespnsktrxjfyteqhios.supabase.co";
+
+const SUPABASE_PUBLIC_KEY =
+  "sb_publishable_Pq0HV8UoyaWUfF1cTe2HMg_lFpY91Oz";
+
+const API = "/api";
+
+const MEMBER_CATEGORIES = new Set([
+
+  "bible-studies",
+  "leadership",
+  "discipleship",
+  "wealth-stewardship",
+  "audio-messages",
+  "ebooks",
+  "sunday-school"
+
+]);
+
+const categories = new Set(
+
+  Array.from(
+    document.querySelectorAll(".library-tab"),
+    tab => tab.dataset.category
+  )
+
+);
+
+const statusLine =
+  document.getElementById("membership-status");
+
+let profile = null;
+let authState = "checking";
+let authError = "";
+
+let selectedCategory =
+  document.querySelector(".library-tab.active")
+  ?.dataset.category || "free-resources";
+
+let loadSequence = 0;
+let profileSequence = 0;
+
+let client = null;
+let clientPromise = null;
+
+
+// INITIALIZE SUPABASE
+
+function getClient() {
+
+  if (!clientPromise) {
+
+    clientPromise = import(
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    )
+
+    .then(({ createClient }) => {
+
+      client = createClient(
+
+        SUPABASE_URL,
+
+        SUPABASE_PUBLIC_KEY,
+
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: false
+          }
+        }
+
+      );
+
+      client.auth.onAuthStateChange(event => {
+
+        if ([
+          "SIGNED_IN",
+          "SIGNED_OUT",
+          "TOKEN_REFRESHED"
+        ].includes(event)) {
+
+          setTimeout(
+            () => refreshMembership(),
+            0
+          );
+
+        }
+
+      });
+
+      return client;
+
+    })
+
+    .catch(() => null);
+
+  }
+
+  return clientPromise;
+
+}
+
+
+// GET SUPABASE ACCESS TOKEN
+
+async function accessToken() {
+
+  try {
+
+    const supabase = await getClient();
+
+    if (!supabase) return null;
+
+    const {
+      data,
+      error
+    } = await supabase.auth.getSession();
+
+    return error
+      ? null
+      : data.session?.access_token || null;
+
+  } catch {
+
+    return null;
+
+  }
+
+}
+
+
+// WORKER API REQUEST
+
+async function request(
+  path,
+  token = null
+) {
+
+  const headers = new Headers({
+    Accept: "*/*"
+  });
+
+  if (token) {
+
+    headers.set(
+      "Authorization",
+      "Bearer " + token
+    );
+
+  }
+
+  const url = API + path;
+
+  return fetch(url, {
+
+    method: "GET",
+
+    credentials: "same-origin",
+
+    cache: "no-store",
+
+    headers,
+
+    redirect: "error",
+
+    signal: AbortSignal.timeout(15000)
+
+  });
+
+}
+
+
+// VALIDATE JSON RESPONSE
+
+async function readJSON(response) {
+
+  const type =
+    response.headers.get("content-type") || "";
+
+  if (!type.toLowerCase().includes("json")) {
+
+    throw new Error(
+
+      "Expected JSON but received a different response (HTTP " +
+      response.status +
+      "). Check the Worker API route."
+
+    );
+
+  }
+
+  let data;
+
+  try {
+
+    data = await response.json();
+
+  } catch {
+
+    throw new Error(
+
+      "The Worker returned invalid JSON (HTTP " +
+      response.status +
+      ")."
+
+    );
+
+  }
+
+  if (!response.ok) {
+
+    throw new Error(
+
+      (
+        typeof data?.error === "string"
+        ? data.error
+        : "API request failed"
+      ) +
+
+      " (HTTP " + response.status + ")"
+
+    );
+
+  }
+
+  return data;
+
+}
+
+
+// ERROR MESSAGES
+
+function describeError(error) {
+
+  if (
+    error?.name === "TimeoutError" ||
+    error?.name === "AbortError"
+  ) {
+
+    return "The Worker did not respond in time. Please try again.";
+
+  }
+
+  return error instanceof TypeError
+
+    ? "Unable to reach the Worker API. Check the API route and connection."
+
+    : String(
+        error?.message ||
+        "An unexpected error occurred."
+      );
+
+}
+
+
+// VERIFY MEMBER SUBSCRIPTION
+
+async function refreshMembership() {
+
+  const sequence = ++profileSequence;
+
+  let nextProfile = null;
+
+  let nextState = "anonymous";
+
+  let nextError = "";
+
+  try {
+
+    const token = await accessToken();
+
+    const response = await request(
+      "/me",
+      token
+    );
+
+    if (response.status === 401) {
+
+      if (token) {
+
+        nextState = "error";
+
+        nextError =
+          "The API did not accept your Supabase session (HTTP 401).";
+
+      }
+
+    } else {
+
+      const data = await readJSON(response);
+
+      if (data.authenticated === false) {
+
+        nextState = "anonymous";
+
+      } else {
+
+        const member =
+
+          data.member ||
+
+          (
+            data.authenticated === true
+            ? data
+            : null
+          );
+
+        if (
+
+          !member ||
+
+          typeof member.subscription_status
+          !== "string"
+
+        ) {
+
+          throw new Error(
+            "The membership API returned no subscription status."
+          );
+
+        }
+
+        nextProfile = member;
+
+        nextState =
+
+          ["active", "trialing"].includes(
+            member.subscription_status.toLowerCase()
+          )
+
+          && data.member_access !== false
+
+          ? "active"
+
+          : "inactive";
+
+      }
+
+    }
+
+  } catch (error) {
+
+    nextState = "error";
+
+    nextError = describeError(error);
+
+  }
+
+  if (sequence !== profileSequence) {
+
+    return false;
+
+  }
+
+  const accessChanged =
+    authState !== nextState;
+
+  profile = nextProfile;
+
+  authState = nextState;
+
+  authError = nextError;
+
+  if (authState === "active") {
+
+    statusLine.textContent =
+
+      "Welcome, " +
+
+      (profile.name || "member") +
+
+      ". Your subscription is " +
+
+      profile.subscription_status +
+
+      ".";
+
+  } else if (authState === "inactive") {
+
+    statusLine.textContent =
+
+      "Your subscription is " +
+
+      profile.subscription_status +
+
+      ". Subscribe to access member resources.";
+
+  } else if (authState === "error") {
+
+    statusLine.textContent =
+
+      "Membership could not be verified. " +
+
+      authError;
+
+  } else {
+
+    statusLine.textContent =
+
+      "You are not signed in. Free resources remain available.";
+
+  }
+
+  if (accessChanged) {
+
+    loadCategory(selectedCategory);
+
+  }
+
+  return authState === "active";
+
+}
+
+
+// CREATE HTML ELEMENT SAFELY
+
+function element(
+  tag,
+  className = "",
+  text = ""
+) {
+
+  const node = document.createElement(tag);
+
+  if (className) {
+
+    node.className = className;
+
+  }
+
+  if (text) {
+
+    node.textContent = text;
+
+  }
+
+  return node;
+
+}
+
+function link(label, href) {
+
+  const a = element(
+    "a",
+    "button",
+    label
+  );
+
+  a.href = href;
+
+  return a;
+
+}
+
+
+// FILE TYPES
+
+function fileTypeLabel(type) {
+
+  if (type === "application/pdf") {
+
+    return "PDF";
+
+  }
+
+  if (type?.startsWith("audio/")) {
+
+    return "Audio";
+
+  }
+
+  if (type === "application/epub+zip") {
+
+    return "EPUB";
+
+  }
+
+  if (type?.includes("wordprocessingml")) {
+
+    return "DOCX";
+
+  }
+
+  return "File";
+
+}
+
+function canPreview(type) {
+
+  return [
+
+    "application/pdf",
+    "audio/mpeg",
+    "audio/mp4",
+    "audio/wav"
+
+  ].includes(type);
+
+}
+
+function safeFilename(row) {
+
+  const extension = {
+
+    "application/pdf": ".pdf",
+
+    "audio/mpeg": ".mp3",
+
+    "audio/mp4": ".m4a",
+
+    "audio/wav": ".wav",
+
+    "application/epub+zip": ".epub",
+
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+      ".docx"
+
+  }[row.file_type] || "";
+
+  const title = String(
+
+    row.title || "faith-clinic-resource"
+
+  )
+
+  .replace(
+    /[^\p{L}\p{N} ._-]/gu,
+    "_"
+  )
+
+  .trim()
+
+  .slice(0,120);
+
+  return (
+
+    title || "faith-clinic-resource"
+
+  ) + extension;
+
+}
+
+
+// RESOURCE ACCESS RULES
+
+function isRestricted(row) {
+
+  return MEMBER_CATEGORIES.has(row.category)
+
+    || row.access_type !== "free";
+
+}
+
+
+// VIEW AND DOWNLOAD RESOURCES
+
+async function retrieveResource(
+  row,
+  action,
+  button,
+  message
+) {
+
+  let popup = null;
+
+  let objectURL = null;
+
+  button.disabled = true;
+
+  message.textContent =
+
+    action === "view"
+
+    ? "Opening resource…"
+
+    : "Preparing download…";
+
+  if (action === "view") {
+
+    popup = window.open(
+      "about:blank",
+      "_blank"
+    );
+
+    if (popup) {
+
+      popup.opener = null;
+
+    }
+
+  }
+
+  try {
+
+    if (isRestricted(row)) {
+
+      if (!(await refreshMembership())) {
+
+        throw new Error(
+
+          "An active subscription is required. Sign in or check your account."
+
+        );
+
+      }
+
+    }
+
+    const token = isRestricted(row)
+
+      ? await accessToken()
+
+      : null;
+
+    const resourceId =
+
+      row.resource_id || row.id;
+
+    if (!resourceId) {
+
+      throw new Error(
+        "This resource has no ID."
+      );
+
+    }
+
+    const response = await request(
+
+      "/resources/" +
+
+      action +
+
+      "?id=" +
+
+      encodeURIComponent(resourceId),
+
+      token
+
+    );
+
+    if (!response.ok) {
+
+      await readJSON(response);
+
+      throw new Error(
+
+        "Download failed (HTTP " +
+
+        response.status +
+
+        ")."
+
+      );
+
+    }
+
+    const type = (
+
+      response.headers.get("content-type") || ""
+
+    )
+
+    .split(";")[0]
+
+    .trim()
+
+    .toLowerCase();
+
+    const allowed = [
+
+      "application/pdf",
+
+      "audio/mpeg",
+
+      "audio/mp4",
+
+      "audio/wav",
+
+      "application/epub+zip",
+
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+      "application/octet-stream"
+
+    ];
+
+    if (!allowed.includes(type)) {
+
+      throw new Error(
+
+        "The Worker did not return a valid resource file. Check the download route."
+
+      );
+
+    }
+
+    const blob = await response.blob();
+
+    objectURL = URL.createObjectURL(blob);
+
+    if (
+
+      action === "view" &&
+
+      popup &&
+
+      canPreview(type)
+
+    ) {
+
+      popup.location.replace(objectURL);
+
+      message.textContent =
+        "Resource opened.";
+
+    } else {
+
+      if (popup) popup.close();
+
+      const a =
+        document.createElement("a");
+
+      a.href = objectURL;
+
+      a.download = safeFilename(row);
+
+      document.body.appendChild(a);
+
+      a.click();
+
+      a.remove();
+
+      message.textContent =
+        "Download started.";
+
+    }
+
+    const uri = objectURL;
+
+    setTimeout(
+
+      () => URL.revokeObjectURL(uri),
+
+      120000
+
+    );
+
+    objectURL = null;
+
+  } catch (error) {
+
+    if (popup) popup.close();
+
+    message.textContent =
+      describeError(error);
+
+  } finally {
+
+    if (objectURL) {
+
+      URL.revokeObjectURL(objectURL);
+
+    }
+
+    button.disabled = false;
+
+  }
+
+}
+
+
+// CREATE RESOURCE CARDS
+
+function resourceCard(row) {
+
+  const card = element(
+    "article",
+    "card"
+  );
+
+  card.dataset.dynamicResource = "true";
+
+  const restricted = isRestricted(row);
+
+  const support =
+    row.access_type === "support";
+
+  const known = [
+
+    "free",
+    "member",
+    "support"
+
+  ].includes(row.access_type);
+
+  card.append(
+
+    element(
+
+      "p",
+
+      "resource-label " +
+
+      (
+        restricted
+
+        ? "member-label"
+
+        : "free-label"
+      ),
+
+      support
+
+      ? "SUPPORT PAYMENT"
+
+      : restricted
+
+        ? "SUBSCRIBER RESOURCE"
+
+        : "FREE RESOURCE"
+
+    ),
+
+    element(
+
+      "h3",
+
+      "",
+
+      String(
+        row.title || "Untitled resource"
+      )
+
+    )
+
+  );
+
+  if (row.description) {
+
+    card.append(
+
+      element(
+
+        "p",
+
+        "",
+
+        String(row.description)
+
+      )
+
+    );
+
+  }
+
+  card.append(
+
+    element(
+
+      "p",
+
+      "small",
+
+      fileTypeLabel(row.file_type) +
+
+      (
+
+        row.resource_id
+
+        ? " | Resource ID: " + row.resource_id
+
+        : ""
+
+      )
+
+    )
+
+  );
+
+  const actions = element(
+    "div",
+    "library-actions"
+  );
+
+  const message = element(
+    "p",
+    "resource-message"
+  );
+
+  message.setAttribute(
+    "role",
+    "status"
+  );
+
+  if (!known) {
+
+    message.textContent =
+
+      "This resource has an unrecognized access type.";
+
+  } else if (support) {
+
+    message.textContent =
+
+      "Support-payment verification is not available yet.";
+
+  } else if (
+
+    restricted &&
+
+    authState !== "active"
+
+  ) {
+
+    if (authState === "checking") {
+
+      message.textContent =
+        "Checking your subscription…";
+
+    } else if (authState === "error") {
+
+      message.textContent =
+        "Unable to verify membership.";
+
+      actions.append(
+
+        link(
+          "My Account",
+          "account.html"
+        )
+
+      );
+
+    } else if (authState === "inactive") {
+
+      message.textContent =
+        "An active subscription is required.";
+
+      actions.append(
+
+        link(
+          "Subscribe",
+          "subscribe.html"
+        )
+
+      );
+
+    } else {
+
+      message.textContent =
+        "Sign in with an active subscription.";
+
+      actions.append(
+
+        link(
+          "Member Login",
+          "member-login.html"
+        )
+
+      );
+
+    }
+
+  } else {
+
+    if (canPreview(row.file_type)) {
+
+      const view = element(
+
+        "button",
+
+        "button",
+
+        row.file_type?.startsWith("audio/")
+
+          ? "Listen"
+
+          : "View"
+
+      );
+
+      view.type = "button";
+
+      view.addEventListener(
+
+        "click",
+
+        () => retrieveResource(
+
+          row,
+
+          "view",
+
+          view,
+
+          message
+
+        )
+
+      );
+
+      actions.append(view);
+
+    }
+
+    const download = element(
+
+      "button",
+
+      "button",
+
+      "Download"
+
+    );
+
+    download.type = "button";
+
+    download.addEventListener(
+
+      "click",
+
+      () => retrieveResource(
+
+        row,
+
+        "download",
+
+        download,
+
+        message
+
+      )
+
+    );
+
+    actions.append(download);
+
+  }
+
+  card.append(actions, message);
+
+  return card;
+
+}
+
+
+// LOAD RESOURCES FROM WORKER AND R2
+
+async function loadCategory(category) {
+
+  if (!categories.has(category)) {
+
+    return;
+
+  }
+
+  selectedCategory = category;
+
+  const sequence = ++loadSequence;
+
+  const grid = document.getElementById(
+
+    category + "-resources"
+
+  );
+
+  const status = document.getElementById(
+
+    category + "-status"
+
+  );
+
+  if (!grid || !status) {
+
+    return;
+
+  }
+
+  status.textContent =
+    "Loading published resources…";
+
+  try {
+
+    const response = await request(
+
+      "/resources?category=" +
+
+      encodeURIComponent(category)
+
+    );
+
+    const data = await readJSON(response);
+
+    if (!Array.isArray(data.resources)) {
+
+      throw new Error(
+
+        "The Worker response does not contain a resource list."
+
+      );
+
+    }
+
+    if (sequence !== loadSequence) {
+
+      return;
+
+    }
+
+    const rows = data.resources.filter(
+
+      row => row && row.category === category
+
+    );
+
+    grid.querySelectorAll(
+
+      "[data-dynamic-resource]"
+
+    ).forEach(node => node.remove());
+
+    const staticTitles = new Set(
+
+      Array.from(
+
+        grid.querySelectorAll("article h3"),
+
+        h => h.textContent.trim().toLowerCase()
+
+      )
+
+    );
+
+    const seen = new Set();
+
+    rows.forEach(row => {
+
+      if (
+
+        staticTitles.has(
+
+          String(row.title || "")
+
+          .trim()
+
+          .toLowerCase()
+
+        )
+
+      ) {
+
+        return;
+
+      }
+
+      const key = String(
+
+        row.resource_id ||
+
+        row.id ||
+
+        row.title ||
+
+        ""
+
+      );
+
+      if (!key || seen.has(key)) {
+
+        return;
+
+      }
+
+      seen.add(key);
+
+      grid.append(
+
+        resourceCard(row)
+
+      );
+
+    });
+
+    status.textContent =
+
+      grid.querySelector("article")
+
+      ? ""
+
+      : "No published resources in this category yet.";
+
+  } catch (error) {
+
+    if (sequence !== loadSequence) {
+
+      return;
+
+    }
+
+    grid.querySelectorAll(
+
+      "[data-dynamic-resource]"
+
+    ).forEach(node => node.remove());
+
+    status.textContent =
+
+      "Resource library API: " +
+
+      describeError(error);
+
+    const retry = element(
+
+      "button",
+
+      "button",
+
+      "Try again"
+
+    );
+
+    retry.type = "button";
+
+    retry.style.marginLeft = "12px";
+
+    retry.addEventListener(
+
+      "click",
+
+      () => loadCategory(category)
+
+    );
+
+    status.append(
+
+      document.createTextNode(" "),
+
+      retry
+
+    );
+
+  }
+
+}
+
+
+// INITIALIZE RESOURCE LIBRARY
+
+window.addEventListener(
+
+  "faithclinic:category",
+
+  event => loadCategory(event.detail)
+
+);
+
+window.addEventListener(
+
+  "pageshow",
+
+  event => {
+
+    if (event.persisted) {
+
+      refreshMembership();
+
+    }
+
+  }
+
+);
+
+window.addEventListener(
+
+  "focus",
+
+  () => refreshMembership()
+
+);
+
+loadCategory(selectedCategory);
+
+refreshMembership();
+
+</script>
+
 </body>
+
 </html>
