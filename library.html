@@ -7,7 +7,7 @@
 <title>Resource Library | Faith Clinic</title>
 
 <link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css"> 
 
 <style>
 .library-heading {
@@ -1736,12 +1736,6 @@ async function retrieveAudio(
     const token = restricted
       ? await accessToken()
       : null;
-
-    if (restricted && !token) {
-      throw new Error(
-        "Your session has expired. Please sign in again."
-      );
-    }
 
     const id = row.resource_id || row.id;
 
