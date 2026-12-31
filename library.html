@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Resource Library | Faith Clinic</title>
 
-<link rel="icon" href="assets/favicon.svg"> 
+<link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 
 <style>
-
 .library-heading {
   margin-bottom: 25px;
 }
@@ -113,6 +111,7 @@
 .resource-grid .card {
   height: 100%;
   box-sizing: border-box;
+  min-width: 0;
 }
 
 .resource-grid:empty {
@@ -180,13 +179,48 @@
   font-size: 14px;
 }
 
+/* AUDIO MESSAGE PLAYER */
+
+.audio-player-panel {
+  margin-top: 15px;
+  padding: 14px;
+  background: #f5f0e5;
+  border: 1px solid #d5b46c;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.audio-player-panel[hidden],
+.audio-player-panel [hidden] {
+  display: none !important;
+}
+
+.audio-player-panel audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.audio-player-cover {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 0 auto 12px;
+  border-radius: 6px;
+}
+
+.audio-player-description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 12px 0 0;
+}
+
 .resource-grid .button:disabled {
   opacity: .65;
   cursor: wait;
 }
 
 @media (max-width: 650px) {
-
   .library-tabs {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 9px;
@@ -201,11 +235,8 @@
   .resource-grid {
     grid-template-columns: 1fr;
   }
-
 }
-
 </style>
-
 </head>
 
 <body>
@@ -213,7 +244,6 @@
 <!-- SITE HEADER -->
 
 <header class="site-header">
-
 <div class="container nav">
 
 <a class="brand" href="index.html">
@@ -221,33 +251,18 @@
 </a>
 
 <nav aria-label="Main navigation">
-
 <a href="register.html">Register</a>
-
 <a href="member-login.html">Member Login</a>
-
 <a href="community.html">Community</a>
-
 <a href="account.html">My Account</a>
-
-<a href="library.html" aria-current="page">
-Resource Library
-</a>
-
+<a href="library.html" aria-current="page">Resource Library</a>
 <a href="index.html#leaders">For Leaders</a>
-
 <a href="about.html">About</a>
-
 <a href="index.html#contact">Contact</a>
-
-<a class="nav-button" href="subscribe.html">
-Subscribe
-</a>
-
+<a class="nav-button" href="subscribe.html">Subscribe</a>
 </nav>
 
 </div>
-
 </header>
 
 <main>
@@ -255,12 +270,9 @@ Subscribe
 <!-- LIBRARY HERO -->
 
 <section class="product-hero">
-
 <div class="container narrow">
 
-<p class="eyebrow">
-FAITH CLINIC RESOURCE LIBRARY
-</p>
+<p class="eyebrow">FAITH CLINIC RESOURCE LIBRARY</p>
 
 <h1>Biblical truth for everyday life.</h1>
 
@@ -268,48 +280,31 @@ FAITH CLINIC RESOURCE LIBRARY
 Explore our twelve resource categories,
 designed to strengthen your faith,
 deepen your biblical understanding
-and equip you for Christian living
-and ministry.
+and equip you for Christian living and ministry.
 </p>
 
 <p>
 Access free Christian resources or subscribe
-to explore exclusive teaching and ministry
-materials. Some resources may require a
-separate support payment.
+to explore exclusive teaching and ministry materials.
+Some resources may require a separate support payment.
 </p>
 
 <div class="library-actions">
-
-<a class="button" href="register.html">
-Become a Member
-</a>
-
-<a class="button" href="subscribe.html">
-View Subscription Plans
-</a>
-
+<a class="button" href="register.html">Become a Member</a>
+<a class="button" href="subscribe.html">View Subscription Plans</a>
 </div>
 
 </div>
-
 </section>
 
 <!-- RESOURCE LIBRARY NAVIGATION -->
 
 <section class="content-page">
-
 <div class="container">
 
 <div class="library-heading">
-
 <h2>Explore Our Resource Library</h2>
-
-<p>
-Select any category below to discover
-available Christian resources.
-</p>
-
+<p>Select any category below to discover available Christian resources.</p>
 </div>
 
 <!-- PUBLIC ACCESS RESOURCES -->
@@ -317,14 +312,11 @@ available Christian resources.
 <div class="access-group">
 
 <div class="access-heading">
-
 <h2>Public Access Resources</h2>
-
 <p>
 Explore resources available to everyone.
 Registration is not required for free resources.
 </p>
-
 </div>
 
 <div class="library-tabs"
@@ -342,7 +334,6 @@ data-category="free-resources">
 <span class="tab-icon" aria-hidden="true">🎁</span>
 <span>Free Resources</span>
 <span class="tab-access">Public Access</span>
-
 </button>
 
 <button type="button"
@@ -356,7 +347,6 @@ data-category="devotionals">
 <span class="tab-icon" aria-hidden="true">📖</span>
 <span>Devotionals</span>
 <span class="tab-access">Public Access</span>
-
 </button>
 
 <button type="button"
@@ -370,7 +360,6 @@ data-category="prayer-guides">
 <span class="tab-icon" aria-hidden="true">🙏</span>
 <span>Prayer Guides</span>
 <span class="tab-access">Public Access</span>
-
 </button>
 
 <button type="button"
@@ -384,11 +373,9 @@ data-category="christian-living">
 <span class="tab-icon" aria-hidden="true">✝️</span>
 <span>Christian Living</span>
 <span class="tab-access">Public Access</span>
-
 </button>
 
 </div>
-
 </div>
 
 <!-- MEMBERS RESOURCE LIBRARY -->
@@ -396,15 +383,12 @@ data-category="christian-living">
 <div class="access-group">
 
 <div class="access-heading">
-
 <h2>Members Resource Library</h2>
-
 <p>
 Explore teaching and ministry resources,
 including exclusive subscriber materials
 and selected free resources.
 </p>
-
 </div>
 
 <div class="library-tabs"
@@ -422,7 +406,6 @@ data-category="sermons">
 <span class="tab-icon" aria-hidden="true">🎙️</span>
 <span>Sermons</span>
 <span class="tab-access">Free &amp; Subscriber Resources</span>
-
 </button>
 
 <button type="button"
@@ -436,7 +419,6 @@ data-category="bible-studies">
 <span class="tab-icon" aria-hidden="true">📚</span>
 <span>Bible Studies</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 <button type="button"
@@ -450,7 +432,6 @@ data-category="leadership">
 <span class="tab-icon" aria-hidden="true">👥</span>
 <span>Leadership</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 <button type="button"
@@ -464,7 +445,6 @@ data-category="discipleship">
 <span class="tab-icon" aria-hidden="true">🌱</span>
 <span>Discipleship</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 <button type="button"
@@ -478,7 +458,6 @@ data-category="ebooks">
 <span class="tab-icon" aria-hidden="true">📕</span>
 <span>eBooks</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 <button type="button"
@@ -492,7 +471,6 @@ data-category="wealth-stewardship">
 <span class="tab-icon" aria-hidden="true">💼</span>
 <span>Wealth &amp; Stewardship</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 <button type="button"
@@ -506,7 +484,6 @@ data-category="audio-messages">
 <span class="tab-icon" aria-hidden="true">🎧</span>
 <span>Audio Messages</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 <button type="button"
@@ -520,11 +497,9 @@ data-category="sunday-school">
 <span class="tab-icon" aria-hidden="true">🏫</span>
 <span>Sunday School</span>
 <span class="tab-access">Subscribers</span>
-
 </button>
 
 </div>
-
 </div>
 
 <!-- MEMBERSHIP STATUS -->
@@ -536,25 +511,18 @@ data-category="sunday-school">
 <p id="membership-status"
 role="status"
 aria-live="polite">
-
 Checking your account…
-
 </p>
 
 <p>
 Register or sign in to your account.
-An active subscription is required
-for subscriber resources.
+An active subscription is required for subscriber resources.
 </p>
 
 <div class="library-actions">
-
 <a class="button" href="register.html">Register</a>
-
 <a class="button" href="member-login.html">Member Login</a>
-
 <a class="button" href="subscribe.html">Subscribe</a>
-
 </div>
 
 </div>
@@ -586,64 +554,48 @@ id="free-resources-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="free-resources-resources">
+<div class="resource-grid" id="free-resources-resources">
 
 <article class="card">
 
-<p class="resource-label free-label">
-FREE SERMON
-</p>
+<p class="resource-label free-label">FREE SERMON</p>
 
 <h3>The Miracle in Your Last Meal</h3>
 
 <p>
-A message of faith, obedience,
-divine provision and trusting God
-in difficult circumstances.
+A message of faith, obedience, divine provision
+and trusting God in difficult circumstances.
 </p>
 
-<p class="small">
-Resource ID: FC-SER-001 | PDF
-</p>
+<p class="small">Resource ID: FC-SER-001 | PDF</p>
 
 <a class="button"
 href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/free-resources/FC-SER-001_The_Miracle_in_Your_Last_Meal.pdf"
 target="_blank"
 rel="noopener noreferrer">
-
 Download Free PDF
-
 </a>
 
 </article>
 
 <article class="card">
 
-<p class="resource-label free-label">
-FREE BIBLE STUDY
-</p>
+<p class="resource-label free-label">FREE BIBLE STUDY</p>
 
 <h3>10 Warning Signs of Spiritual Compromise</h3>
 
-<p>
-A biblical study guide for individuals
-and Christian groups.
-</p>
+<p>A biblical study guide for individuals and Christian groups.</p>
 
 <a class="button"
 href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/bible-studies/10-warning-signs-of-spiritual-compromise.pdf"
 target="_blank"
 rel="noopener noreferrer">
-
 Download Free PDF
-
 </a>
 
 </article>
 
 </div>
-
 </section>
 
 <!-- DEVOTIONALS -->
@@ -655,19 +607,14 @@ aria-labelledby="tab-devotionals"
 hidden>
 
 <h2>Devotionals</h2>
-
-<p>
-Daily biblical reflections, encouragement
-and spiritual nourishment.
-</p>
+<p>Daily biblical reflections, encouragement and spiritual nourishment.</p>
 
 <div class="library-load-status"
 id="devotionals-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="devotionals-resources"></div>
+<div class="resource-grid" id="devotionals-resources"></div>
 
 </section>
 
@@ -680,19 +627,14 @@ aria-labelledby="tab-prayer-guides"
 hidden>
 
 <h2>Prayer Guides</h2>
-
-<p>
-Scripture-based prayer points,
-intercession and spiritual warfare guides.
-</p>
+<p>Scripture-based prayer points, intercession and spiritual warfare guides.</p>
 
 <div class="library-load-status"
 id="prayer-guides-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="prayer-guides-resources"></div>
+<div class="resource-grid" id="prayer-guides-resources"></div>
 
 </section>
 
@@ -706,18 +648,14 @@ hidden>
 
 <h2>Audio Messages</h2>
 
-<p>
-Listen to inspiring sermons,
-biblical teachings and messages of faith.
-</p>
+<p>Listen to inspiring sermons, biblical teachings and messages of faith.</p>
 
 <div class="library-load-status"
 id="audio-messages-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="audio-messages-resources"></div>
+<div class="resource-grid" id="audio-messages-resources"></div>
 
 </section>
 
@@ -730,19 +668,14 @@ aria-labelledby="tab-christian-living"
 hidden>
 
 <h2>Christian Living</h2>
-
-<p>
-Practical biblical guidance for everyday
-decisions, relationships and spiritual growth.
-</p>
+<p>Practical biblical guidance for everyday decisions, relationships and spiritual growth.</p>
 
 <div class="library-load-status"
 id="christian-living-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="christian-living-resources"></div>
+<div class="resource-grid" id="christian-living-resources"></div>
 
 </section>
 
@@ -755,19 +688,14 @@ aria-labelledby="tab-sunday-school"
 hidden>
 
 <h2>Sunday School</h2>
-
-<p>
-Structured biblical lessons for churches,
-Sunday school teachers and Christian groups.
-</p>
+<p>Structured biblical lessons for churches, Sunday school teachers and Christian groups.</p>
 
 <div class="library-load-status"
 id="sunday-school-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="sunday-school-resources"></div>
+<div class="resource-grid" id="sunday-school-resources"></div>
 
 </section>
 
@@ -780,74 +708,55 @@ aria-labelledby="tab-sermons"
 hidden>
 
 <h2>Sermons</h2>
-
-<p>
-Bible-centred messages for preaching,
-teaching and personal study.
-</p>
+<p>Bible-centred messages for preaching, teaching and personal study.</p>
 
 <div class="library-load-status"
 id="sermons-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="sermons-resources">
+<div class="resource-grid" id="sermons-resources">
 
 <article class="card">
 
-<p class="resource-label free-label">
-FREE SERMON
-</p>
+<p class="resource-label free-label">FREE SERMON</p>
 
 <h3>The Miracle in Your Last Meal</h3>
 
 <p>
-A message of faith, obedience,
-divine provision and trusting God
-in difficult circumstances.
+A message of faith, obedience, divine provision
+and trusting God in difficult circumstances.
 </p>
 
-<p class="small">
-Resource ID: FC-SER-001 | PDF | Free Access
-</p>
+<p class="small">Resource ID: FC-SER-001 | PDF | Free Access</p>
 
 <a class="button"
 href="https://pub-e9c62806006048128ddc9901f50a9e29.r2.dev/free-resources/FC-SER-001_The_Miracle_in_Your_Last_Meal.pdf"
 target="_blank"
 rel="noopener noreferrer">
-
 Download Free PDF
-
 </a>
 
 </article>
 
 <article class="card">
 
-<p class="resource-label member-label">
-TEACHING RESOURCE
-</p>
+<p class="resource-label member-label">TEACHING RESOURCE</p>
 
 <h3>The Doctrine of Balaam</h3>
 
-<p>
-When God's People Compromise With the World.
-</p>
+<p>When God's People Compromise With the World.</p>
 
 <p class="small">
 Included in member viewing.
 Downloads require separate support.
 </p>
 
-<a class="button" href="balaam.html">
-Resource Details
-</a>
+<a class="button" href="balaam.html">Resource Details</a>
 
 </article>
 
 </div>
-
 </section>
 
 <!-- BIBLE STUDIES -->
@@ -859,19 +768,14 @@ aria-labelledby="tab-bible-studies"
 hidden>
 
 <h2>Bible Studies</h2>
-
-<p>
-Structured biblical studies for churches,
-Christian groups and individual believers.
-</p>
+<p>Structured biblical studies for churches, Christian groups and individual believers.</p>
 
 <div class="library-load-status"
 id="bible-studies-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="bible-studies-resources"></div>
+<div class="resource-grid" id="bible-studies-resources"></div>
 
 </section>
 
@@ -884,19 +788,14 @@ aria-labelledby="tab-leadership"
 hidden>
 
 <h2>Leadership</h2>
-
-<p>
-Biblical leadership resources for pastors,
-ministers and Christian leaders.
-</p>
+<p>Biblical leadership resources for pastors, ministers and Christian leaders.</p>
 
 <div class="library-load-status"
 id="leadership-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="leadership-resources"></div>
+<div class="resource-grid" id="leadership-resources"></div>
 
 </section>
 
@@ -909,19 +808,14 @@ aria-labelledby="tab-discipleship"
 hidden>
 
 <h2>Discipleship</h2>
-
-<p>
-Teaching materials that encourage spiritual
-maturity and faithful Christian living.
-</p>
+<p>Teaching materials that encourage spiritual maturity and faithful Christian living.</p>
 
 <div class="library-load-status"
 id="discipleship-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="discipleship-resources"></div>
+<div class="resource-grid" id="discipleship-resources"></div>
 
 </section>
 
@@ -934,19 +828,14 @@ aria-labelledby="tab-ebooks"
 hidden>
 
 <h2>eBooks</h2>
-
-<p>
-Christian books, biblical teaching manuals
-and ministry publications.
-</p>
+<p>Christian books, biblical teaching manuals and ministry publications.</p>
 
 <div class="library-load-status"
 id="ebooks-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="ebooks-resources"></div>
+<div class="resource-grid" id="ebooks-resources"></div>
 
 </section>
 
@@ -959,26 +848,19 @@ aria-labelledby="tab-wealth-stewardship"
 hidden>
 
 <h2>Wealth &amp; Stewardship</h2>
-
-<p>
-Biblical principles for money,
-work, generosity and stewardship.
-</p>
+<p>Biblical principles for money, work, generosity and stewardship.</p>
 
 <div class="library-load-status"
 id="wealth-stewardship-status"
 role="status"
 aria-live="polite"></div>
 
-<div class="resource-grid"
-id="wealth-stewardship-resources"></div>
+<div class="resource-grid" id="wealth-stewardship-resources"></div>
 
 </section>
 
 </div>
-
 </div>
-
 </section>
 
 </main>
@@ -986,35 +868,25 @@ id="wealth-stewardship-resources"></div>
 <!-- FOOTER -->
 
 <footer class="footer">
-
 <div class="container footer-grid">
 
 <div>
-
 <strong>FAITH CLINIC</strong><br>
-
 Where Faith Meets Everyday Life.
-
 </div>
 
 <div>
-
 &copy; 2026 Faith Clinic &middot;
-
 <a href="privacy.html">Privacy</a> &middot;
-
 <a href="terms.html">Terms</a>
-
 </div>
 
 </div>
-
 </footer>
 
 <!-- INTERACTIVE RESOURCE TABS -->
 
 <script>
-
 "use strict";
 
 const tabs = Array.from(
@@ -1030,7 +902,6 @@ function openCategory(
   updateHash = true,
   scrollToContent = false
 ) {
-
   const selectedTab = tabs.find(
     tab => tab.dataset.category === category
   );
@@ -1038,142 +909,79 @@ function openCategory(
   if (!selectedTab) return;
 
   tabs.forEach(tab => {
-
-    const active =
-      tab.dataset.category === category;
+    const active = tab.dataset.category === category;
 
     tab.classList.toggle("active", active);
-
-    tab.setAttribute(
-      "aria-selected",
-      String(active)
-    );
-
+    tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
-
   });
 
-  document.querySelectorAll(
-    '[role="tablist"]'
-  ).forEach(group => {
-
+  document.querySelectorAll('[role="tablist"]').forEach(group => {
     const groupTabs = Array.from(
       group.querySelectorAll('[role="tab"]')
     );
 
-    if (!groupTabs.includes(selectedTab)
-        && groupTabs.length) {
-
+    if (!groupTabs.includes(selectedTab) && groupTabs.length) {
       groupTabs[0].tabIndex = 0;
-
     }
-
   });
 
   panels.forEach(panel => {
-
     panel.hidden = panel.id !== category;
-
   });
 
   try {
-
     sessionStorage.setItem(
       "faithClinicLibraryCategory",
       category
     );
-
-  } catch (error) {
-
-    // Tabs remain functional without storage.
-
-  }
+  } catch {}
 
   if (updateHash) {
-
-    history.replaceState(
-      null,
-      "",
-      "#" + category
-    );
-
+    history.replaceState(null, "", "#" + category);
   }
 
   window.dispatchEvent(
-    new CustomEvent(
-      "faithclinic:category",
-      { detail: category }
-    )
+    new CustomEvent("faithclinic:category", {
+      detail: category
+    })
   );
 
   if (scrollToContent) {
-
-    const panel =
-      document.getElementById(category);
-
-    if (panel) {
-
-      panel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
-    }
-
+    document.getElementById(category)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   }
-
 }
 
 tabs.forEach(tab => {
-
   tab.addEventListener("click", () => {
-
-    openCategory(
-      tab.dataset.category,
-      true,
-      true
-    );
-
+    openCategory(tab.dataset.category, true, true);
   });
 
   tab.addEventListener("keydown", event => {
-
     const groupTabs = Array.from(
       tab.closest('[role="tablist"]')
       .querySelectorAll('[role="tab"]')
     );
 
     const index = groupTabs.indexOf(tab);
-
     let nextIndex;
 
     if (event.key === "ArrowRight") {
-
-      nextIndex =
-        (index + 1) % groupTabs.length;
-
+      nextIndex = (index + 1) % groupTabs.length;
     } else if (event.key === "ArrowLeft") {
-
-      nextIndex =
-        (index - 1 + groupTabs.length)
-        % groupTabs.length;
-
+      nextIndex = (index - 1 + groupTabs.length) % groupTabs.length;
     } else if (event.key === "Home") {
-
       nextIndex = 0;
-
     } else if (event.key === "End") {
-
       nextIndex = groupTabs.length - 1;
-
     } else {
-
       return;
-
     }
 
     event.preventDefault();
-
     groupTabs[nextIndex].focus();
 
     openCategory(
@@ -1181,58 +989,34 @@ tabs.forEach(tab => {
       true,
       false
     );
-
   });
-
 });
 
 let savedCategory = null;
 
 try {
-
   savedCategory = sessionStorage.getItem(
     "faithClinicLibraryCategory"
   );
-
-} catch (error) {
-
-  // Use default category.
-
-}
-
-const hashCategory =
-  window.location.hash.substring(1);
+} catch {}
 
 const initialCategory = [
-
-  hashCategory,
+  window.location.hash.substring(1),
   savedCategory,
   "free-resources"
-
 ].find(category =>
-
-  tabs.some(
-    tab => tab.dataset.category === category
-  )
-
+  tabs.some(tab => tab.dataset.category === category)
 );
 
-openCategory(
-  initialCategory,
-  false,
-  false
-);
+openCategory(initialCategory, false, false);
 
 window.addEventListener("hashchange", () => {
-
   openCategory(
     window.location.hash.substring(1),
     false,
     false
   );
-
 });
-
 </script>
 
 <!-- SUPABASE AND RESOURCE LIBRARY INTEGRATION -->
@@ -1248,7 +1032,6 @@ const SUPABASE_PUBLIC_KEY =
 const API = "/api";
 
 const MEMBER_CATEGORIES = new Set([
-
   "bible-studies",
   "leadership",
   "discipleship",
@@ -1256,20 +1039,16 @@ const MEMBER_CATEGORIES = new Set([
   "audio-messages",
   "ebooks",
   "sunday-school"
-
 ]);
 
 const categories = new Set(
-
   Array.from(
     document.querySelectorAll(".library-tab"),
     tab => tab.dataset.category
   )
-
 );
 
-const statusLine =
-  document.getElementById("membership-status");
+const statusLine = document.getElementById("membership-status");
 
 let profile = null;
 let authState = "checking";
@@ -1281,29 +1060,50 @@ let selectedCategory =
 
 let loadSequence = 0;
 let profileSequence = 0;
-
 let client = null;
 let clientPromise = null;
 
+let audioAccessGeneration = 0;
+const openAudioPlayers = new Map();
+
+function disposeAudioPlayer(panel) {
+  const cleanup = openAudioPlayers.get(panel);
+
+  if (cleanup) {
+    cleanup();
+    openAudioPlayers.delete(panel);
+  }
+}
+
+function disposeAllAudioPlayers() {
+  for (const panel of openAudioPlayers.keys()) {
+    disposeAudioPlayer(panel);
+  }
+}
+
+new MutationObserver(() => {
+  for (const panel of openAudioPlayers.keys()) {
+    if (!panel.isConnected) {
+      disposeAudioPlayer(panel);
+    }
+  }
+}).observe(document.body, {
+  childList: true,
+  subtree: true
+});
 
 // INITIALIZE SUPABASE
 
 function getClient() {
-
   if (!clientPromise) {
-
     clientPromise = import(
       "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
     )
-
     .then(({ createClient }) => {
 
       client = createClient(
-
         SUPABASE_URL,
-
         SUPABASE_PUBLIC_KEY,
-
         {
           auth: {
             persistSession: true,
@@ -1311,489 +1111,801 @@ function getClient() {
             detectSessionInUrl: false
           }
         }
-
       );
 
       client.auth.onAuthStateChange(event => {
-
         if ([
           "SIGNED_IN",
           "SIGNED_OUT",
           "TOKEN_REFRESHED"
         ].includes(event)) {
 
-          setTimeout(
-            () => refreshMembership(),
-            0
-          );
+          if (
+            event === "SIGNED_OUT" ||
+            event === "SIGNED_IN"
+          ) {
+            audioAccessGeneration++;
+            disposeAllAudioPlayers();
+          }
 
+          setTimeout(() => refreshMembership(), 0);
         }
-
       });
 
       return client;
-
     })
-
     .catch(() => null);
-
   }
 
   return clientPromise;
-
 }
 
-
-// GET SUPABASE ACCESS TOKEN
+// GET ACCESS TOKEN
 
 async function accessToken() {
-
   try {
-
     const supabase = await getClient();
 
     if (!supabase) return null;
 
-    const {
-      data,
-      error
-    } = await supabase.auth.getSession();
+    const { data, error } =
+      await supabase.auth.getSession();
 
     return error
       ? null
       : data.session?.access_token || null;
 
   } catch {
-
     return null;
-
   }
-
 }
-
 
 // WORKER API REQUEST
 
 async function request(
   path,
-  token = null
+  token = null,
+  timeoutMs = 15000
 ) {
-
   const headers = new Headers({
     Accept: "*/*"
   });
 
   if (token) {
-
-    headers.set(
-      "Authorization",
-      "Bearer " + token
-    );
-
+    headers.set("Authorization", "Bearer " + token);
   }
 
-  const url = API + path;
-
-  return fetch(url, {
-
+  return fetch(API + path, {
     method: "GET",
-
     credentials: "same-origin",
-
     cache: "no-store",
-
     headers,
-
     redirect: "error",
 
-    signal: AbortSignal.timeout(15000)
-
+    signal: typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(timeoutMs)
+      : undefined
   });
-
 }
-
 
 // VALIDATE JSON RESPONSE
 
 async function readJSON(response) {
-
-  const type =
-    response.headers.get("content-type") || "";
+  const type = response.headers.get("content-type") || "";
 
   if (!type.toLowerCase().includes("json")) {
-
     throw new Error(
-
       "Expected JSON but received a different response (HTTP " +
       response.status +
       "). Check the Worker API route."
-
     );
-
   }
 
   let data;
 
   try {
-
     data = await response.json();
-
   } catch {
-
     throw new Error(
-
       "The Worker returned invalid JSON (HTTP " +
-      response.status +
-      ")."
-
+      response.status + ")."
     );
-
   }
 
   if (!response.ok) {
-
     throw new Error(
-
       (
         typeof data?.error === "string"
-        ? data.error
-        : "API request failed"
-      ) +
-
-      " (HTTP " + response.status + ")"
-
+          ? data.error
+          : "API request failed"
+      ) + " (HTTP " + response.status + ")"
     );
-
   }
 
   return data;
-
 }
-
 
 // ERROR MESSAGES
 
 function describeError(error) {
-
   if (
     error?.name === "TimeoutError" ||
     error?.name === "AbortError"
   ) {
-
     return "The Worker did not respond in time. Please try again.";
-
   }
 
   return error instanceof TypeError
-
     ? "Unable to reach the Worker API. Check the API route and connection."
-
-    : String(
-        error?.message ||
-        "An unexpected error occurred."
-      );
-
+    : String(error?.message || "An unexpected error occurred.");
 }
-
 
 // VERIFY MEMBER SUBSCRIPTION
 
 async function refreshMembership() {
-
   const sequence = ++profileSequence;
 
   let nextProfile = null;
-
   let nextState = "anonymous";
-
   let nextError = "";
 
   try {
-
     const token = await accessToken();
-
-    const response = await request(
-      "/me",
-      token
-    );
+    const response = await request("/me", token);
 
     if (response.status === 401) {
-
       if (token) {
-
         nextState = "error";
-
         nextError =
           "The API did not accept your Supabase session (HTTP 401).";
-
       }
-
     } else {
-
       const data = await readJSON(response);
 
       if (data.authenticated === false) {
-
         nextState = "anonymous";
 
       } else {
-
         const member =
-
           data.member ||
-
-          (
-            data.authenticated === true
-            ? data
-            : null
-          );
+          (data.authenticated === true ? data : null);
 
         if (
-
           !member ||
-
-          typeof member.subscription_status
-          !== "string"
-
+          typeof member.subscription_status !== "string"
         ) {
-
           throw new Error(
             "The membership API returned no subscription status."
           );
-
         }
 
         nextProfile = member;
 
         nextState =
-
           ["active", "trialing"].includes(
             member.subscription_status.toLowerCase()
-          )
-
-          && data.member_access !== false
-
-          ? "active"
-
-          : "inactive";
-
+          ) && data.member_access !== false
+            ? "active"
+            : "inactive";
       }
-
     }
 
   } catch (error) {
-
     nextState = "error";
-
     nextError = describeError(error);
-
   }
 
   if (sequence !== profileSequence) {
-
     return false;
-
   }
 
-  const accessChanged =
-    authState !== nextState;
+  const accessChanged = authState !== nextState;
 
   profile = nextProfile;
-
   authState = nextState;
-
   authError = nextError;
 
   if (authState === "active") {
-
     statusLine.textContent =
-
       "Welcome, " +
-
       (profile.name || "member") +
-
       ". Your subscription is " +
-
-      profile.subscription_status +
-
-      ".";
+      profile.subscription_status + ".";
 
   } else if (authState === "inactive") {
-
     statusLine.textContent =
-
       "Your subscription is " +
-
       profile.subscription_status +
-
       ". Subscribe to access member resources.";
 
   } else if (authState === "error") {
-
     statusLine.textContent =
-
-      "Membership could not be verified. " +
-
-      authError;
+      "Membership could not be verified. " + authError;
 
   } else {
-
     statusLine.textContent =
-
       "You are not signed in. Free resources remain available.";
-
   }
 
   if (accessChanged) {
-
+    audioAccessGeneration++;
+    disposeAllAudioPlayers();
     loadCategory(selectedCategory);
-
   }
 
   return authState === "active";
-
 }
 
+// SAFE HTML ELEMENTS
 
-// CREATE HTML ELEMENT SAFELY
-
-function element(
-  tag,
-  className = "",
-  text = ""
-) {
-
+function element(tag, className = "", text = "") {
   const node = document.createElement(tag);
 
-  if (className) {
-
-    node.className = className;
-
-  }
-
-  if (text) {
-
-    node.textContent = text;
-
-  }
+  if (className) node.className = className;
+  if (text) node.textContent = text;
 
   return node;
-
 }
 
 function link(label, href) {
-
-  const a = element(
-    "a",
-    "button",
-    label
-  );
-
+  const a = element("a", "button", label);
   a.href = href;
-
   return a;
-
 }
 
+// FILE TYPE HANDLING
 
-// FILE TYPES
+function canonicalType(type) {
+  const value = String(type || "")
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
+
+  return ({
+    "audio/mp3": "audio/mpeg",
+    "audio/x-mp3": "audio/mpeg",
+    "audio/x-mpeg": "audio/mpeg",
+    "audio/x-wav": "audio/wav",
+    "audio/wave": "audio/wav",
+    "audio/m4a": "audio/mp4",
+    "audio/x-m4a": "audio/mp4"
+  })[value] || value;
+}
+
+function isAudioResource(row) {
+  return row.category === "audio-messages" ||
+    canonicalType(row.file_type).startsWith("audio/");
+}
 
 function fileTypeLabel(type) {
+  type = canonicalType(type);
 
-  if (type === "application/pdf") {
-
-    return "PDF";
-
-  }
-
-  if (type?.startsWith("audio/")) {
-
-    return "Audio";
-
-  }
-
-  if (type === "application/epub+zip") {
-
-    return "EPUB";
-
-  }
-
-  if (type?.includes("wordprocessingml")) {
-
-    return "DOCX";
-
-  }
+  if (type === "application/pdf") return "PDF";
+  if (type.startsWith("audio/")) return "Audio";
+  if (type === "application/epub+zip") return "EPUB";
+  if (type.includes("wordprocessingml")) return "DOCX";
 
   return "File";
-
 }
 
 function canPreview(type) {
-
   return [
-
     "application/pdf",
     "audio/mpeg",
     "audio/mp4",
     "audio/wav"
-
-  ].includes(type);
-
+  ].includes(canonicalType(type));
 }
 
 function safeFilename(row) {
-
   const extension = {
-
     "application/pdf": ".pdf",
-
     "audio/mpeg": ".mp3",
-
     "audio/mp4": ".m4a",
-
     "audio/wav": ".wav",
-
+    "audio/ogg": ".ogg",
+    "audio/flac": ".flac",
     "application/epub+zip": ".epub",
-
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
       ".docx"
+  }[canonicalType(row.file_type)] || "";
 
-  }[row.file_type] || "";
+  const title = String(row.title || "faith-clinic-resource")
+    .replace(/[^\p{L}\p{N} ._-]/gu, "_")
+    .trim()
+    .slice(0, 120);
 
-  const title = String(
-
-    row.title || "faith-clinic-resource"
-
-  )
-
-  .replace(
-    /[^\p{L}\p{N} ._-]/gu,
-    "_"
-  )
-
-  .trim()
-
-  .slice(0,120);
-
-  return (
-
-    title || "faith-clinic-resource"
-
-  ) + extension;
-
+  return (title || "faith-clinic-resource") + extension;
 }
-
 
 // RESOURCE ACCESS RULES
 
 function isRestricted(row) {
-
-  return MEMBER_CATEGORIES.has(row.category)
-
-    || row.access_type !== "free";
-
+  return MEMBER_CATEGORIES.has(row.category) ||
+    row.access_type !== "free";
 }
 
+// MP3 COVER ART AND DESCRIPTION READER
+
+function syncsafe(bytes, offset) {
+  return ((bytes[offset] & 127) << 21) |
+         ((bytes[offset + 1] & 127) << 14) |
+         ((bytes[offset + 2] & 127) << 7) |
+         (bytes[offset + 3] & 127);
+}
+
+function uint32(bytes, offset) {
+  return new DataView(
+    bytes.buffer,
+    bytes.byteOffset,
+    bytes.byteLength
+  ).getUint32(offset);
+}
+
+function ascii(bytes) {
+  return new TextDecoder("windows-1252").decode(bytes);
+}
+
+function decodeTagText(bytes, encoding) {
+  if (!bytes.length) return "";
+
+  const decoder = encoding === 1
+    ? (
+        bytes[0] === 0xFE && bytes[1] === 0xFF
+          ? "utf-16be"
+          : "utf-16le"
+      )
+    : encoding === 2
+      ? "utf-16be"
+      : encoding === 3
+        ? "utf-8"
+        : "windows-1252";
+
+  return new TextDecoder(decoder)
+    .decode(bytes)
+    .replace(/\u0000/g, "")
+    .trim();
+}
+
+function tagTerminator(bytes, start, encoding) {
+  const wide = encoding === 1 || encoding === 2;
+
+  for (
+    let i = start;
+    i < bytes.length;
+    i += wide ? 2 : 1
+  ) {
+    if (
+      bytes[i] === 0 &&
+      (!wide || bytes[i + 1] === 0)
+    ) {
+      return {
+        end: i,
+        next: i + (wide ? 2 : 1)
+      };
+    }
+  }
+
+  return {
+    end: bytes.length,
+    next: bytes.length
+  };
+}
+
+// READ STANDARD ID3V2.3 AND ID3V2.4 METADATA
+
+async function readMp3Metadata(blob) {
+  const result = {};
+
+  const h = new Uint8Array(
+    await blob.slice(0, 10).arrayBuffer()
+  );
+
+  if (
+    h.length < 10 ||
+    ascii(h.slice(0, 3)) !== "ID3" ||
+    ![3, 4].includes(h[3]) ||
+    (h[5] & 0xC0)
+  ) {
+    return result;
+  }
+
+  const size = syncsafe(h, 6);
+
+  if (
+    size > 10 * 1024 * 1024 ||
+    size + 10 > blob.size
+  ) {
+    return result;
+  }
+
+  const bytes = new Uint8Array(
+    await blob.slice(10, 10 + size).arrayBuffer()
+  );
+
+  let descriptionPriority = 0;
+
+  for (
+    let offset = 0;
+    offset + 10 <= bytes.length;
+  ) {
+    const id = ascii(
+      bytes.slice(offset, offset + 4)
+    );
+
+    if (!/^[A-Z0-9]{4}$/.test(id)) break;
+
+    const n = h[3] === 4
+      ? syncsafe(bytes, offset + 4)
+      : uint32(bytes, offset + 4);
+
+    const flags = bytes[offset + 9];
+
+    offset += 10;
+
+    if (!n || offset + n > bytes.length) break;
+
+    const frame = bytes.subarray(offset, offset + n);
+
+    offset += n;
+
+    if (flags || !frame.length) continue;
+
+    const enc = frame[0];
+
+    if (enc > 3) continue;
+
+    // EMBEDDED COVER ART
+
+    if (id === "APIC" && frame.length > 5) {
+      const mimeEnd = frame.indexOf(0, 1);
+
+      if (
+        mimeEnd < 0 ||
+        mimeEnd + 2 >= frame.length
+      ) continue;
+
+      const mime = ascii(
+        frame.slice(1, mimeEnd)
+      ).toLowerCase();
+
+      if (![
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ].includes(mime)) continue;
+
+      const kind = frame[mimeEnd + 1];
+
+      const desc = tagTerminator(
+        frame,
+        mimeEnd + 2,
+        enc
+      );
+
+      if (
+        desc.next < frame.length &&
+        (!result.cover || kind === 3)
+      ) {
+        result.cover = new Blob(
+          [frame.slice(desc.next)],
+          { type: mime }
+        );
+      }
+
+    // EMBEDDED COMMENT
+
+    } else if (id === "COMM" && frame.length > 4) {
+
+      const desc = tagTerminator(frame, 4, enc);
+
+      const value = decodeTagText(
+        frame.slice(desc.next),
+        enc
+      );
+
+      if (value && descriptionPriority < 2) {
+        result.description = value;
+        descriptionPriority = 2;
+      }
+
+    // EMBEDDED DESCRIPTION
+
+    } else if (id === "TXXX") {
+
+      const key = tagTerminator(frame, 1, enc);
+
+      const field = decodeTagText(
+        frame.slice(1, key.end),
+        enc
+      ).toLowerCase();
+
+      const priority =
+        field === "description"
+          ? 3
+          : field === "comment"
+            ? 1
+            : 0;
+
+      const value = decodeTagText(
+        frame.slice(key.next),
+        enc
+      );
+
+      if (priority > descriptionPriority && value) {
+        result.description = value;
+        descriptionPriority = priority;
+      }
+    }
+  }
+
+  return result;
+}
+
+// DETECT ACTUAL AUDIO FORMAT
+
+async function identifyAudio(blob, declaredType) {
+  const bytes = new Uint8Array(
+    await blob.slice(0, 16).arrayBuffer()
+  );
+
+  if (bytes.length < 4) {
+    throw new Error(
+      "The audio file is empty or incomplete."
+    );
+  }
+
+  const tag = ascii(bytes.slice(0, 3));
+
+  if (
+    tag === "ID3" ||
+    (
+      bytes[0] === 255 &&
+      (bytes[1] & 0xE0) === 0xE0
+    )
+  ) {
+    return "audio/mpeg";
+  }
+
+  if (
+    ascii(bytes.slice(0, 4)) === "RIFF" &&
+    ascii(bytes.slice(8, 12)) === "WAVE"
+  ) {
+    return "audio/wav";
+  }
+
+  if (ascii(bytes.slice(4, 8)) === "ftyp") {
+    return "audio/mp4";
+  }
+
+  if (ascii(bytes.slice(0, 4)) === "OggS") {
+    return "audio/ogg";
+  }
+
+  if (ascii(bytes.slice(0, 4)) === "fLaC") {
+    return "audio/flac";
+  }
+
+  throw new Error(
+    "The Worker did not return a recognizable audio file (" +
+    (declaredType || "unknown file type") +
+    "). Check the R2 upload and resource record."
+  );
+}
+
+// AUTHENTICATED AUDIO PLAYBACK
+
+async function retrieveAudio(
+  row,
+  button,
+  message,
+  panel
+) {
+  if (button.disabled) return;
+
+  const player = panel.querySelector("audio");
+
+  if (openAudioPlayers.has(panel) && player.src) {
+    player.focus();
+    player.play().catch(() => {});
+    return;
+  }
+
+  button.disabled = true;
+
+  message.textContent =
+    "Loading audio… Please wait. Large recordings may take a moment.";
+
+  let objectURL = null;
+  let coverURL = null;
+
+  try {
+    const restricted = isRestricted(row);
+
+    if (
+      restricted &&
+      !(await refreshMembership())
+    ) {
+      throw new Error(
+        "An active subscription is required. Sign in or check your account."
+      );
+    }
+
+    const generation = audioAccessGeneration;
+
+    const token = restricted
+      ? await accessToken()
+      : null;
+
+    if (restricted && !token) {
+      throw new Error(
+        "Your session has expired. Please sign in again."
+      );
+    }
+
+    const id = row.resource_id || row.id;
+
+    if (!id) {
+      throw new Error("This resource has no ID.");
+    }
+
+    // Allow up to three minutes for large audio files.
+
+    const response = await request(
+      "/resources/view?id=" + encodeURIComponent(id),
+      token,
+      180000
+    );
+
+    if (!response.ok) {
+      if (
+        (response.headers.get("content-type") || "")
+        .includes("json")
+      ) {
+        await readJSON(response);
+      }
+
+      throw new Error(
+        "Audio request failed (HTTP " +
+        response.status + ")."
+      );
+    }
+
+    const receivedType = canonicalType(
+      response.headers.get("content-type")
+    );
+
+    if (
+      !receivedType.startsWith("audio/") &&
+      receivedType !== "application/octet-stream"
+    ) {
+      throw new Error(
+        "Expected audio but the Worker returned " +
+        (receivedType || "an unknown type") +
+        ". Check the R2 file and API route."
+      );
+    }
+
+    const raw = await response.blob();
+
+    const mime = await identifyAudio(
+      raw,
+      receivedType
+    );
+
+    const blob = new Blob([raw], {
+      type: mime
+    });
+
+    const metadata = mime === "audio/mpeg"
+      ? await readMp3Metadata(blob).catch(() => ({}))
+      : {};
+
+    // Ensure membership has not changed while loading.
+
+    if (
+      !panel.isConnected ||
+      (
+        restricted &&
+        (
+          authState !== "active" ||
+          generation !== audioAccessGeneration
+        )
+      )
+    ) {
+      return;
+    }
+
+    objectURL = URL.createObjectURL(blob);
+
+    const cover = panel.querySelector("img");
+
+    const description = panel.querySelector(
+      ".audio-player-description"
+    );
+
+    // DISPLAY EMBEDDED COVER ART
+
+    if (metadata.cover) {
+      coverURL = URL.createObjectURL(metadata.cover);
+      cover.src = coverURL;
+      cover.hidden = false;
+    }
+
+    // DISPLAY EMBEDDED SERMON DESCRIPTION
+
+    if (!row.description && metadata.description) {
+      description.textContent = metadata.description;
+      description.hidden = false;
+    }
+
+    const audioURL = objectURL;
+    const imageURL = coverURL;
+
+    const onError = () => {
+      disposeAudioPlayer(panel);
+
+      message.textContent =
+        "The browser could not play this audio. Please try Download or check the MP3.";
+    };
+
+    openAudioPlayers.set(panel, () => {
+      player.removeEventListener("error", onError);
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+
+      cover.removeAttribute("src");
+      cover.hidden = true;
+
+      description.hidden = true;
+      description.textContent = "";
+
+      panel.hidden = true;
+
+      URL.revokeObjectURL(audioURL);
+
+      if (imageURL) {
+        URL.revokeObjectURL(imageURL);
+      }
+    });
+
+    objectURL = null;
+    coverURL = null;
+
+    player.addEventListener("error", onError);
+
+    panel.hidden = false;
+    player.src = audioURL;
+
+    message.textContent =
+      "Audio ready. Press play to listen.";
+
+    // Native controls remain available if autoplay is blocked.
+
+    player.play()
+      .then(() => {
+        if (openAudioPlayers.has(panel)) {
+          message.textContent = "";
+        }
+      })
+      .catch(() => {});
+
+  } catch (error) {
+    message.textContent = describeError(error);
+
+  } finally {
+    if (objectURL) {
+      URL.revokeObjectURL(objectURL);
+    }
+
+    if (coverURL) {
+      URL.revokeObjectURL(coverURL);
+    }
+
+    button.disabled = false;
+  }
+}
 
 // VIEW AND DOWNLOAD RESOURCES
 
@@ -1803,725 +1915,497 @@ async function retrieveResource(
   button,
   message
 ) {
-
   let popup = null;
-
   let objectURL = null;
 
   button.disabled = true;
 
-  message.textContent =
-
-    action === "view"
-
+  message.textContent = action === "view"
     ? "Opening resource…"
-
     : "Preparing download…";
 
   if (action === "view") {
-
-    popup = window.open(
-      "about:blank",
-      "_blank"
-    );
+    popup = window.open("about:blank", "_blank");
 
     if (popup) {
-
       popup.opener = null;
-
     }
-
   }
 
   try {
-
     if (isRestricted(row)) {
-
       if (!(await refreshMembership())) {
-
         throw new Error(
-
           "An active subscription is required. Sign in or check your account."
-
         );
-
       }
-
     }
 
     const token = isRestricted(row)
-
       ? await accessToken()
-
       : null;
 
-    const resourceId =
-
-      row.resource_id || row.id;
+    const resourceId = row.resource_id || row.id;
 
     if (!resourceId) {
-
-      throw new Error(
-        "This resource has no ID."
-      );
-
+      throw new Error("This resource has no ID.");
     }
 
     const response = await request(
-
       "/resources/" +
-
       action +
-
       "?id=" +
-
       encodeURIComponent(resourceId),
-
-      token
-
+      token,
+      isAudioResource(row) ? 180000 : 15000
     );
 
     if (!response.ok) {
-
       await readJSON(response);
 
       throw new Error(
-
         "Download failed (HTTP " +
-
-        response.status +
-
-        ")."
-
+        response.status + ")."
       );
-
     }
 
-    const type = (
-
-      response.headers.get("content-type") || ""
-
-    )
-
-    .split(";")[0]
-
-    .trim()
-
-    .toLowerCase();
+    const type = canonicalType(
+      response.headers.get("content-type")
+    );
 
     const allowed = [
-
       "application/pdf",
-
       "audio/mpeg",
-
       "audio/mp4",
-
       "audio/wav",
-
+      "audio/ogg",
+      "audio/flac",
       "application/epub+zip",
-
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-
       "application/octet-stream"
-
     ];
 
     if (!allowed.includes(type)) {
-
       throw new Error(
-
         "The Worker did not return a valid resource file. Check the download route."
-
       );
-
     }
 
-    const blob = await response.blob();
+    let blob = await response.blob();
+    let filenameRow = row;
+
+    if (isAudioResource(row)) {
+      const mime = await identifyAudio(blob, type);
+
+      blob = new Blob([blob], {
+        type: mime
+      });
+
+      filenameRow = {
+        ...row,
+        file_type: mime
+      };
+    }
 
     objectURL = URL.createObjectURL(blob);
 
     if (
-
       action === "view" &&
-
       popup &&
-
       canPreview(type)
-
     ) {
-
       popup.location.replace(objectURL);
 
-      message.textContent =
-        "Resource opened.";
+      message.textContent = "Resource opened.";
 
     } else {
-
       if (popup) popup.close();
 
-      const a =
-        document.createElement("a");
+      const a = document.createElement("a");
 
       a.href = objectURL;
-
-      a.download = safeFilename(row);
+      a.download = safeFilename(filenameRow);
 
       document.body.appendChild(a);
-
       a.click();
-
       a.remove();
 
-      message.textContent =
-        "Download started.";
-
+      message.textContent = "Download started.";
     }
 
     const uri = objectURL;
 
-    setTimeout(
-
-      () => URL.revokeObjectURL(uri),
-
-      120000
-
-    );
+    setTimeout(() => {
+      URL.revokeObjectURL(uri);
+    }, 120000);
 
     objectURL = null;
 
   } catch (error) {
-
     if (popup) popup.close();
 
-    message.textContent =
-      describeError(error);
+    message.textContent = describeError(error);
 
   } finally {
-
     if (objectURL) {
-
       URL.revokeObjectURL(objectURL);
-
     }
 
     button.disabled = false;
-
   }
-
 }
-
 
 // CREATE RESOURCE CARDS
 
 function resourceCard(row) {
-
-  const card = element(
-    "article",
-    "card"
-  );
+  const card = element("article", "card");
 
   card.dataset.dynamicResource = "true";
 
   const restricted = isRestricted(row);
-
-  const support =
-    row.access_type === "support";
+  const support = row.access_type === "support";
 
   const known = [
-
     "free",
     "member",
     "support"
-
   ].includes(row.access_type);
 
   card.append(
-
     element(
-
       "p",
-
       "resource-label " +
-
-      (
-        restricted
-
-        ? "member-label"
-
-        : "free-label"
-      ),
-
+      (restricted ? "member-label" : "free-label"),
       support
-
-      ? "SUPPORT PAYMENT"
-
-      : restricted
-
-        ? "SUBSCRIBER RESOURCE"
-
-        : "FREE RESOURCE"
-
+        ? "SUPPORT PAYMENT"
+        : restricted
+          ? "SUBSCRIBER RESOURCE"
+          : "FREE RESOURCE"
     ),
 
     element(
-
       "h3",
-
       "",
-
-      String(
-        row.title || "Untitled resource"
-      )
-
+      String(row.title || "Untitled resource")
     )
-
   );
 
   if (row.description) {
-
     card.append(
-
-      element(
-
-        "p",
-
-        "",
-
-        String(row.description)
-
-      )
-
+      element("p", "", String(row.description))
     );
-
   }
 
   card.append(
-
     element(
-
       "p",
-
       "small",
 
-      fileTypeLabel(row.file_type) +
+      (isAudioResource(row)
+        ? "Audio"
+        : fileTypeLabel(row.file_type)) +
 
       (
-
         row.resource_id
-
-        ? " | Resource ID: " + row.resource_id
-
-        : ""
-
+          ? " | Resource ID: " + row.resource_id
+          : ""
       )
-
     )
-
   );
 
-  const actions = element(
-    "div",
-    "library-actions"
-  );
+  const actions = element("div", "library-actions");
+  const message = element("p", "resource-message");
 
-  const message = element(
-    "p",
-    "resource-message"
-  );
-
-  message.setAttribute(
-    "role",
-    "status"
-  );
+  message.setAttribute("role", "status");
 
   if (!known) {
-
     message.textContent =
-
       "This resource has an unrecognized access type.";
 
   } else if (support) {
-
     message.textContent =
-
       "Support-payment verification is not available yet.";
 
-  } else if (
-
-    restricted &&
-
-    authState !== "active"
-
-  ) {
+  } else if (restricted && authState !== "active") {
 
     if (authState === "checking") {
-
       message.textContent =
         "Checking your subscription…";
 
     } else if (authState === "error") {
-
       message.textContent =
         "Unable to verify membership.";
 
       actions.append(
-
-        link(
-          "My Account",
-          "account.html"
-        )
-
+        link("My Account", "account.html")
       );
 
     } else if (authState === "inactive") {
-
       message.textContent =
         "An active subscription is required.";
 
       actions.append(
-
-        link(
-          "Subscribe",
-          "subscribe.html"
-        )
-
+        link("Subscribe", "subscribe.html")
       );
 
     } else {
-
       message.textContent =
         "Sign in with an active subscription.";
 
       actions.append(
-
-        link(
-          "Member Login",
-          "member-login.html"
-        )
-
+        link("Member Login", "member-login.html")
       );
-
     }
 
   } else {
 
-    if (canPreview(row.file_type)) {
+    // AUDIO MESSAGE PLAYER
+
+    if (isAudioResource(row)) {
+      const panel = element(
+        "div",
+        "audio-player-panel"
+      );
+
+      panel.hidden = true;
+
+      const cover = element(
+        "img",
+        "audio-player-cover"
+      );
+
+      cover.alt = "Sermon cover artwork";
+      cover.hidden = true;
+
+      const audio = element("audio");
+
+      audio.controls = true;
+      audio.preload = "metadata";
+
+      audio.setAttribute(
+        "aria-label",
+        String(row.title || "Audio message")
+      );
+
+      const description = element(
+        "p",
+        "audio-player-description"
+      );
+
+      description.hidden = true;
+
+      panel.append(
+        cover,
+        audio,
+        description
+      );
+
+      const listen = element(
+        "button",
+        "button",
+        "Listen"
+      );
+
+      listen.type = "button";
+
+      listen.addEventListener("click", () => {
+        retrieveAudio(
+          row,
+          listen,
+          message,
+          panel
+        );
+      });
+
+      actions.append(listen);
+      card.append(panel);
+
+    // PDF AND OTHER PREVIEWABLE RESOURCES
+
+    } else if (canPreview(row.file_type)) {
 
       const view = element(
-
         "button",
-
         "button",
-
-        row.file_type?.startsWith("audio/")
-
-          ? "Listen"
-
-          : "View"
-
+        "View"
       );
 
       view.type = "button";
 
-      view.addEventListener(
-
-        "click",
-
-        () => retrieveResource(
-
+      view.addEventListener("click", () => {
+        retrieveResource(
           row,
-
           "view",
-
           view,
-
           message
-
-        )
-
-      );
+        );
+      });
 
       actions.append(view);
-
     }
 
+    // DOWNLOAD BUTTON
+
     const download = element(
-
       "button",
-
       "button",
-
       "Download"
-
     );
 
     download.type = "button";
 
-    download.addEventListener(
-
-      "click",
-
-      () => retrieveResource(
-
+    download.addEventListener("click", () => {
+      retrieveResource(
         row,
-
         "download",
-
         download,
-
         message
-
-      )
-
-    );
+      );
+    });
 
     actions.append(download);
-
   }
 
   card.append(actions, message);
 
   return card;
-
 }
-
 
 // LOAD RESOURCES FROM WORKER AND R2
 
-async function loadCategory(category)  {
-
-  if (!categories.has(category)) {
-
-    return;
-
-  }
+async function loadCategory(category) {
+  if (!categories.has(category)) return;
 
   selectedCategory = category;
 
   const sequence = ++loadSequence;
 
   const grid = document.getElementById(
-
     category + "-resources"
-
   );
 
   const status = document.getElementById(
-
     category + "-status"
-
   );
 
-  if (!grid || !status) {
-
-    return;
-
-  }
+  if (!grid || !status) return;
 
   status.textContent =
     "Loading published resources…";
 
   try {
-
     const token = await accessToken();
 
     const response = await request(
-
       "/resources?category=" +
-
       encodeURIComponent(category),
       token
-
     );
 
     const data = await readJSON(response);
 
     if (!Array.isArray(data.resources)) {
-
       throw new Error(
-
         "The Worker response does not contain a resource list."
-
       );
-
     }
 
-    if (sequence !== loadSequence) {
-
-      return;
-
-    }
+    if (sequence !== loadSequence) return;
 
     const rows = data.resources.filter(
-
       row => row && row.category === category
-
     );
 
     grid.querySelectorAll(
-
       "[data-dynamic-resource]"
-
     ).forEach(node => node.remove());
 
     const staticTitles = new Set(
-
       Array.from(
-
         grid.querySelectorAll("article h3"),
-
         h => h.textContent.trim().toLowerCase()
-
       )
-
     );
 
     const seen = new Set();
 
     rows.forEach(row => {
-
       if (
-
         staticTitles.has(
-
           String(row.title || "")
-
           .trim()
-
           .toLowerCase()
-
         )
-
       ) {
-
         return;
-
       }
 
       const key = String(
-
         row.resource_id ||
-
         row.id ||
-
         row.title ||
-
         ""
-
       );
 
-      if (!key || seen.has(key)) {
-
-        return;
-
-      }
+      if (!key || seen.has(key)) return;
 
       seen.add(key);
 
-      grid.append(
-
-        resourceCard(row)
-
-      );
-
+      grid.append(resourceCard(row));
     });
 
     status.textContent =
-
       grid.querySelector("article")
-
-      ? ""
-
-      : "No published resources in this category yet.";
+        ? ""
+        : "No published resources in this category yet.";
 
   } catch (error) {
-
-    if (sequence !== loadSequence) {
-
-      return;
-
-    }
+    if (sequence !== loadSequence) return;
 
     grid.querySelectorAll(
-
       "[data-dynamic-resource]"
-
     ).forEach(node => node.remove());
 
     status.textContent =
-
       "Resource library API: " +
-
       describeError(error);
 
     const retry = element(
-
       "button",
-
       "button",
-
       "Try again"
-
     );
 
     retry.type = "button";
-
     retry.style.marginLeft = "12px";
 
-    retry.addEventListener(
-
-      "click",
-
-      () => loadCategory(category)
-
-    );
+    retry.addEventListener("click", () => {
+      loadCategory(category);
+    });
 
     status.append(
-
       document.createTextNode(" "),
-
       retry
-
     );
-
   }
-
 }
-
 
 // INITIALIZE RESOURCE LIBRARY
 
 window.addEventListener(
-
   "faithclinic:category",
-
   event => loadCategory(event.detail)
-
 );
+
+window.addEventListener("pageshow", event => {
+  if (event.persisted) {
+    refreshMembership();
+  }
+});
 
 window.addEventListener(
-
-  "pageshow",
-
-  event => {
-
-    if (event.persisted) {
-
-      refreshMembership();
-
-    }
-
-  }
-
-);
-
-window.addEventListener( 
-
   "focus",
-
-  () => refreshMembership() 
-
+  () => refreshMembership()
 );
 
 loadCategory(selectedCategory);
@@ -2531,5 +2415,4 @@ refreshMembership();
 </script>
 
 </body>
-
 </html>
