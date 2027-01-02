@@ -10,14 +10,16 @@
 <style>
 body {
   background: #f4f6f9;
-  font-family: Arial, sans-serif; 
+  font-family: Arial, sans-serif;
   margin: 0;
 }
+
 .dashboard {
   max-width: 1000px;
   margin: 30px auto;
   padding: 20px;
 }
+
 .panel {
   background: white;
   padding: 25px;
@@ -25,11 +27,13 @@ body {
   margin-bottom: 25px;
   box-shadow: 0 2px 8px #00000015;
 }
+
 label {
   display: block;
   font-weight: bold;
   margin-top: 15px;
 }
+
 input, select, textarea {
   width: 100%;
   padding: 12px;
@@ -38,6 +42,7 @@ input, select, textarea {
   border: 1px solid #ccc;
   border-radius: 5px;
 }
+
 button, .admin-link {
   display: inline-block;
   background: #173d72;
@@ -49,17 +54,47 @@ button, .admin-link {
   text-decoration: none;
   margin: 8px 4px 8px 0;
 }
+
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
 .resource {
   border-bottom: 1px solid #ddd;
   padding: 15px 0;
 }
+
 #status {
   white-space: pre-wrap;
 }
+
+.resource-edit {
+  background: #f4f6f9;
+  border: 1px solid #d4dce8;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 10px 0;
+}
+
+.resource-edit h4 {
+  color: #173d72;
+  margin: 0 0 8px;
+}
+
+.resource-edit .edit-message {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+
+.resource-edit .secondary-button {
+  background: #596575;
+}
+
+.resource-edit textarea {
+  resize: vertical;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -119,8 +154,10 @@ Manage Resource Library.
 
 <label for="title">Resource Title</label>
 
-<input id="title" name="title"
-maxlength="200" required>
+<input id="title"
+name="title"
+maxlength="200"
+required>
 
 <label for="description">
 Description
@@ -128,7 +165,8 @@ Description
 
 <textarea id="description"
 name="description"
-maxlength="10000" rows="5"></textarea>
+maxlength="10000"
+rows="5"></textarea>
 
 <label for="category">
 Resource Category
@@ -140,9 +178,7 @@ Resource Category
 
 <optgroup label="Public Categories">
 
-<option value="sermons">
-Sermons
-</option>
+<option value="sermons">Sermons</option>
 
 <option value="christian-living">
 Christian Living
@@ -289,7 +325,6 @@ const importButton =
 const logoutButton =
   document.getElementById("logout");
 
-
 const restricted = [
 
   "bible-studies",
@@ -302,7 +337,6 @@ const restricted = [
 
 ];
 
-
 async function initialise() {
 
   if (!window.supabase) {
@@ -314,12 +348,10 @@ async function initialise() {
 
   }
 
-
   const client =
     window.supabase.createClient(
 
       SUPABASE_URL,
-
       SUPABASE_KEY,
 
       {
@@ -327,9 +359,7 @@ async function initialise() {
         auth: {
 
           persistSession: true,
-
           autoRefreshToken: true,
-
           detectSessionInUrl: true
 
         }
@@ -367,7 +397,6 @@ async function initialise() {
 
     );
 
-
     const response = await fetch(path, {
 
       ...options,
@@ -380,28 +409,20 @@ async function initialise() {
 
     });
 
-
     if (
-
       response.status === 401 ||
-
       response.status === 403
-
     ) {
 
       panel.hidden = true;
 
     }
 
-
     const contentType =
       response.headers.get("content-type") || "";
 
-
     if (
-
       !contentType.toLowerCase().includes("json")
-
     ) {
 
       throw new Error(
@@ -416,9 +437,7 @@ async function initialise() {
 
     }
 
-
     const result = await response.json();
-
 
     if (!response.ok) {
 
@@ -450,19 +469,12 @@ async function initialise() {
       status.textContent =
         "Opening R2 Resource Import...";
 
-
       try {
-
-        // Verify administrator and establish
-        // the existing Worker session cookie.
 
         await api("/api/admin/me");
 
-
         const selectedCategory =
-
           category.value || "bible-studies";
-
 
         window.location.assign(
 
@@ -471,7 +483,6 @@ async function initialise() {
           encodeURIComponent(selectedCategory)
 
         );
-
 
       } catch (error) {
 
@@ -510,7 +521,6 @@ async function initialise() {
 
     }
 
-
     try {
 
       await api(
@@ -539,14 +549,10 @@ async function initialise() {
 
       );
 
-
       await loadResources();
 
-
       status.textContent =
-
         "Resource updated successfully.";
-
 
     } catch (error) {
 
@@ -557,33 +563,564 @@ async function initialise() {
   }
 
 
+  // EDIT RESOURCE DETAILS
+
+  function createResourceEditor(item) {
+
+    const editor =
+      document.createElement("form");
+
+    editor.className = "resource-edit";
+
+    editor.hidden = true;
+
+
+    // EDIT FORM HEADING
+
+    const heading =
+      document.createElement("h4");
+
+    heading.textContent =
+      "Edit resource details";
+
+
+    // RESOURCE TITLE
+
+    const titleInput =
+      document.createElement("input");
+
+    titleInput.type = "text";
+
+    titleInput.required = true;
+
+    titleInput.maxLength = 200;
+
+    titleInput.value =
+      item.title ?? "";
+
+
+    // RESOURCE DESCRIPTION
+
+    const descriptionInput =
+      document.createElement("textarea");
+
+    descriptionInput.rows = 4;
+
+    descriptionInput.maxLength = 10000;
+
+    descriptionInput.value =
+      item.description ?? "";
+
+
+    // RESOURCE CATEGORY
+
+    const categoryInput =
+      category.cloneNode(true);
+
+    categoryInput.removeAttribute("id");
+
+    categoryInput.removeAttribute("name");
+
+    categoryInput.value =
+      item.category;
+
+
+    // RESOURCE ACCESS TYPE
+
+    const accessInput =
+      access.cloneNode(true);
+
+    accessInput.removeAttribute("id");
+
+    accessInput.removeAttribute("name");
+
+    accessInput.value =
+      restricted.includes(item.category)
+        ? "member"
+        : item.access_type;
+
+
+    const hint =
+      document.createElement("p");
+
+    hint.textContent =
+      "The existing file and publication status will remain unchanged.";
+
+
+    // ENFORCE SUBSCRIBER RESTRICTIONS
+
+    function enforceEditAccess() {
+
+      const memberOnly =
+        restricted.includes(categoryInput.value);
+
+      accessInput.options[0].disabled =
+        memberOnly;
+
+      if (memberOnly) {
+
+        accessInput.value = "member";
+
+      }
+
+    }
+
+    categoryInput.addEventListener(
+
+      "change",
+
+      enforceEditAccess
+
+    );
+
+    enforceEditAccess();
+
+
+    // CREATE FIELD LABELS
+
+    function labeled(text, control) {
+
+      const label =
+        document.createElement("label");
+
+      label.textContent = text;
+
+      label.appendChild(control);
+
+      return label;
+
+    }
+
+
+    // SAVE CHANGES BUTTON
+
+    const save =
+      document.createElement("button");
+
+    save.type = "submit";
+
+    save.textContent = "Save Changes";
+
+
+    // CANCEL BUTTON
+
+    const cancel =
+      document.createElement("button");
+
+    cancel.type = "button";
+
+    cancel.className = "secondary-button";
+
+    cancel.textContent = "Cancel";
+
+
+    // EDIT STATUS MESSAGE
+
+    const message =
+      document.createElement("p");
+
+    message.className = "edit-message";
+
+    message.setAttribute("role", "status");
+
+
+    // EDIT BUTTON
+
+    const edit =
+      document.createElement("button");
+
+    edit.type = "button";
+
+    edit.textContent = "Edit";
+
+    edit.setAttribute(
+
+      "aria-expanded",
+
+      "false"
+
+    );
+
+    edit.setAttribute(
+
+      "aria-label",
+
+      "Edit " + item.title
+
+    );
+
+    edit.disabled =
+      !["free", "member"].includes(item.access_type);
+
+    if (edit.disabled) {
+
+      edit.title =
+        "Legacy access type requires separate review";
+
+    }
+
+
+    // OPEN OR CLOSE EDITOR
+
+    function toggle(open) {
+
+      editor.hidden = !open;
+
+      edit.setAttribute(
+
+        "aria-expanded",
+
+        String(open)
+
+      );
+
+      edit.textContent =
+        open ? "Close Edit" : "Edit";
+
+      if (open) {
+
+        titleInput.focus();
+
+      }
+
+    }
+
+
+    // RESTORE ORIGINAL VALUES
+
+    function resetEditor() {
+
+      titleInput.value =
+        item.title ?? "";
+
+      descriptionInput.value =
+        item.description ?? "";
+
+      categoryInput.value =
+        item.category;
+
+      accessInput.value =
+        restricted.includes(item.category)
+          ? "member"
+          : item.access_type;
+
+      enforceEditAccess();
+
+      message.textContent = "";
+
+    }
+
+
+    edit.addEventListener(
+
+      "click",
+
+      () => {
+
+        if (editor.hidden) {
+
+          resetEditor();
+
+          toggle(true);
+
+        } else {
+
+          toggle(false);
+
+          edit.focus();
+
+        }
+
+      }
+
+    );
+
+
+    cancel.addEventListener(
+
+      "click",
+
+      () => {
+
+        resetEditor();
+
+        toggle(false);
+
+        edit.focus();
+
+      }
+
+    );
+
+
+    // SAVE EDITED RESOURCE
+
+    editor.addEventListener(
+
+      "submit",
+
+      async event => {
+
+        event.preventDefault();
+
+
+        if (!titleInput.value.trim()) {
+
+          message.textContent =
+            "Enter a resource title.";
+
+          titleInput.focus();
+
+          return;
+
+        }
+
+
+        if (!categoryInput.value) {
+
+          message.textContent =
+            "Choose a resource category.";
+
+          categoryInput.focus();
+
+          return;
+
+        }
+
+
+        enforceEditAccess();
+
+
+        const wasRestricted =
+
+          restricted.includes(item.category) ||
+
+          item.access_type === "member";
+
+
+        let confirmPublic = false;
+
+
+        if (
+
+          wasRestricted &&
+
+          accessInput.value === "free"
+
+        ) {
+
+          confirmPublic = confirm(
+
+            "Make this resource publicly accessible to everyone?"
+
+          );
+
+          if (!confirmPublic) {
+
+            return;
+
+          }
+
+        }
+
+
+        const payload = {
+
+          id: item.id,
+
+          title: titleInput.value.trim(),
+
+          description:
+            descriptionInput.value.trim(),
+
+          category: categoryInput.value,
+
+          access_type: accessInput.value,
+
+          confirm_public: confirmPublic,
+
+          expected: {
+
+            title: item.title,
+
+            description:
+              item.description ?? null,
+
+            category: item.category,
+
+            access_type: item.access_type,
+
+            status: item.status
+
+          }
+
+        };
+
+
+        const controls = [
+
+          save,
+          cancel,
+          edit,
+          titleInput,
+          descriptionInput,
+          categoryInput,
+          accessInput
+
+        ];
+
+
+        for (const control of controls) {
+
+          control.disabled = true;
+
+        }
+
+
+        message.textContent =
+          "Saving changes...";
+
+
+        try {
+
+          await api(
+
+            "/api/admin/resources/edit",
+
+            {
+
+              method: "POST",
+
+              headers: {
+
+                "Content-Type":
+                  "application/json"
+
+              },
+
+              body:
+                JSON.stringify(payload)
+
+            }
+
+          );
+
+        } catch (error) {
+
+          message.textContent =
+            error.message;
+
+          status.textContent =
+            "Edit could not be saved: " +
+            error.message;
+
+          for (const control of controls) {
+
+            control.disabled = false;
+
+          }
+
+          enforceEditAccess();
+
+          return;
+
+        }
+
+
+        status.textContent =
+          "Resource details saved successfully.";
+
+        message.textContent =
+          "Saved. Refresh Resources to see your changes.";
+
+
+        try {
+
+          await loadResources();
+
+          status.textContent =
+            "Resource details saved successfully.";
+
+        } catch (error) {
+
+          status.textContent =
+            "Resource details saved, but refresh failed. Use Refresh Resources.";
+
+        }
+
+      }
+
+    );
+
+
+    // ASSEMBLE EDIT FORM
+
+    editor.append(
+
+      heading,
+
+      labeled(
+        "Resource Title",
+        titleInput
+      ),
+
+      labeled(
+        "Description",
+        descriptionInput
+      ),
+
+      labeled(
+        "Resource Category",
+        categoryInput
+      ),
+
+      labeled(
+        "Access Type",
+        accessInput
+      ),
+
+      hint,
+
+      save,
+
+      cancel,
+
+      message
+
+    );
+
+
+    return {
+
+      edit,
+
+      editor
+
+    };
+
+  }
+
+
   // LOAD REGISTERED RESOURCES FROM D1
 
   async function loadResources() {
 
     const result =
-
       await api("/api/admin/resources");
-
 
     if (!Array.isArray(result.resources)) {
 
       throw new Error(
-
         "Invalid resource list response."
-
       );
 
     }
 
-
     resources.replaceChildren();
-
 
     if (!result.resources.length) {
 
       resources.textContent =
-
         "No resources uploaded or imported yet.";
 
       return;
@@ -592,7 +1129,6 @@ async function initialise() {
 
 
     for (const item of result.resources) {
-
 
       const row =
         document.createElement("div");
@@ -603,12 +1139,12 @@ async function initialise() {
       const heading =
         document.createElement("h3");
 
-      heading.textContent = item.title;
+      heading.textContent =
+        item.title;
 
 
       const details =
         document.createElement("p");
-
 
       details.textContent =
 
@@ -622,6 +1158,16 @@ async function initialise() {
       row.append(heading, details);
 
 
+      // ADD EDIT BUTTON
+
+      const { edit, editor } =
+        createResourceEditor(item);
+
+      row.append(edit);
+
+
+      // PUBLICATION AND ARCHIVE BUTTONS
+
       for (const action of [
 
         ["Publish", "published"],
@@ -632,19 +1178,14 @@ async function initialise() {
 
       ]) {
 
-
         const button =
-
           document.createElement("button");
-
 
         button.type = "button";
 
         button.textContent = action[0];
 
-
         button.disabled =
-
           item.status === action[1];
 
 
@@ -656,7 +1197,6 @@ async function initialise() {
 
             button.disabled = true;
 
-
             await updateResource(
 
               item.id,
@@ -665,20 +1205,19 @@ async function initialise() {
 
             );
 
-
             button.disabled =
-
               item.status === action[1];
 
           }
 
         );
 
-
         row.appendChild(button);
 
       }
 
+
+      row.appendChild(editor);
 
       resources.appendChild(row);
 
@@ -691,17 +1230,13 @@ async function initialise() {
 
   function updateAccess() {
 
-
     const isRestricted =
-
       restricted.includes(category.value);
 
-
-    access.options[0].disabled = isRestricted;
-
+    access.options[0].disabled =
+      isRestricted;
 
     access.value =
-
       isRestricted ? "member" : "free";
 
   }
@@ -715,7 +1250,6 @@ async function initialise() {
 
   );
 
-
   updateAccess();
 
 
@@ -727,12 +1261,9 @@ async function initialise() {
 
     async event => {
 
-
       event.preventDefault();
 
-
       const file =
-
         document.getElementById("file").files[0];
 
 
@@ -745,7 +1276,6 @@ async function initialise() {
       ) {
 
         status.textContent =
-
           "Select a file not exceeding 25 MB.";
 
         return;
@@ -762,14 +1292,11 @@ async function initialise() {
 
       uploadButton.disabled = true;
 
-
       status.textContent =
-
         "Uploading resource...";
 
 
       try {
-
 
         const result = await api(
 
@@ -788,7 +1315,6 @@ async function initialise() {
 
         form.reset();
 
-
         updateAccess();
 
 
@@ -806,15 +1332,12 @@ async function initialise() {
 
       } catch (error) {
 
-
-        status.textContent = error.message;
-
+        status.textContent =
+          error.message;
 
       } finally {
 
-
         uploadButton.disabled = false;
-
 
       }
 
@@ -833,22 +1356,17 @@ async function initialise() {
 
       async () => {
 
-
         try {
 
           await loadResources();
 
-
           status.textContent =
-
             "Resources refreshed.";
-
 
         } catch (error) {
 
-
-          status.textContent = error.message;
-
+          status.textContent =
+            error.message;
 
         }
 
@@ -865,15 +1383,13 @@ async function initialise() {
 
     async () => {
 
-
       logoutButton.disabled = true;
 
-
-      status.textContent = "Signing out...";
+      status.textContent =
+        "Signing out...";
 
 
       try {
-
 
         const response = await fetch(
 
@@ -906,9 +1422,7 @@ async function initialise() {
 
 
         const { error } =
-
           await client.auth.signOut();
-
 
         if (error) {
 
@@ -919,12 +1433,10 @@ async function initialise() {
 
         panel.hidden = true;
 
-
         window.location.href = "admin.html";
 
 
       } catch (error) {
-
 
         status.textContent =
 
@@ -932,9 +1444,7 @@ async function initialise() {
 
           " Please try signing out again.";
 
-
         logoutButton.disabled = false;
-
 
       }
 
@@ -951,33 +1461,25 @@ async function initialise() {
 
     async event => {
 
-
       if (!event.persisted || panel.hidden) {
 
         return;
 
       }
 
-
       importButton.disabled = false;
-
 
       try {
 
-
         await loadResources();
 
-
         status.textContent =
-
           "Resources refreshed.";
-
 
       } catch (error) {
 
-
-        status.textContent = error.message;
-
+        status.textContent =
+          error.message;
 
       }
 
@@ -990,37 +1492,27 @@ async function initialise() {
 
   try {
 
-
     await loadResources();
-
 
     panel.hidden = false;
 
-
     status.textContent =
-
       "Administrator access verified.";
-
 
   } catch (error) {
 
-
     panel.hidden = true;
 
-
-    status.textContent = error.message;
-
+    status.textContent =
+      error.message;
 
   }
 
 }
 
-
 initialise();
-
 
 </script>
 
 </body>
-
 </html>
